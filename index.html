@@ -3,1533 +3,2336 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="format-detection" content="telephone=no">
-  <title>B.jpg — Documentary Photography & Art Direction</title>
+  <title>Bartłomiej Rybak</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Anton&family=Lato:wght@400;700&family=Space+Grotesk:wght@400;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=Source+Sans+3:wght@400&display=swap" rel="stylesheet">
   <style>
-    *, *::before, *::after {
-      margin: 0;
-      padding: 0;
-      box-sizing: border-box;
-    }
-
-    :root {
-      --bg: #F1EFE3;
-      --orange: #222222;
-      --logo-size: 45px;
-      --nav-height: 88px;
-      --header-height: var(--nav-height);
-    }
-
-    html {
-      scroll-behavior: smooth;
-    }
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 
     body {
-      background-color: var(--bg);
-      color: var(--orange);
-      font-family: 'Lato', sans-serif;
+      background: #1B1B1B;
+      min-height: 100vh;
       overflow-x: hidden;
     }
 
-    /* ─── NAV ─── */
-    nav {
+    /* ── SIDEBAR ── */
+    .sidebar {
       position: fixed;
-      top: 0;
-      left: 0;
-      right: 0;
-      z-index: 100;
-      height: var(--nav-height);
-      display: grid;
-      grid-template-columns: 1fr auto 1fr;
-      align-items: center;
-      padding: 0 40px;
-      background-color: var(--bg);
-      border-bottom: 1px solid transparent;
-      transition: border-color 0.4s ease;
-    }
-
-    nav.scrolled {
-      border-bottom-color: rgba(34, 34, 34, 0.1);
-    }
-
-    .nav-logo {
-      display: flex;
-      align-items: center;
-      text-decoration: none;
-      flex-shrink: 0;
-      justify-self: start;
-      grid-column: 1;
-    }
-
-    .nav-logo svg {
-      width: var(--logo-size);
-      height: var(--logo-size);
-    }
-
-    .nav-links {
-      display: flex;
-      gap: 72px;
-      list-style: none;
-    }
-
-    .nav-links a {
-      color: var(--orange);
-      text-decoration: none;
-      font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif;
-      font-weight: 400;
-      font-size: 1.15rem;
-      letter-spacing: 0.01em;
-      text-transform: none;
-      height: var(--logo-size);
-      display: inline-flex;
-      align-items: center;
-      padding: 0 20px;
-      transition: background 0.2s ease, color 0.2s ease;
-    }
-
-    .nav-links a:hover {
-      background: var(--orange);
-      color: var(--bg);
-    }
-
-    .nav-links a.active,
-    .mobile-nav-links a.active {
-      background: var(--orange);
-      color: var(--bg);
-      opacity: 1;
-    }
-
-    /* ─── NAV RIGHT GROUP ─── */
-    .nav-right {
-      display: flex;
-      align-items: center;
-      gap: 24px;
-      flex-shrink: 0;
-      justify-self: end;
-      grid-column: 3;
-    }
-
-    /* ─── BURGER BUTTON ─── */
-    .nav-burger {
-      display: none;
-      flex-direction: column;
-      justify-content: center;
-      gap: 6px;
-      background: none;
-      border: none;
-      cursor: pointer;
-      padding: 0;
-      width: 28px;
-      height: var(--logo-size);
-      flex-shrink: 0;
-    }
-
-    .nav-burger span {
-      display: block;
-      width: 100%;
-      height: 4px;
-      background: var(--orange);
-      transition: transform 0.25s ease, opacity 0.2s ease;
-    }
-
-    /* translateY = (gap + height) = 6 + 4 = 10px */
-    .nav-burger.open span:nth-child(1) { transform: translateY(10px) rotate(45deg); }
-    .nav-burger.open span:nth-child(2) { opacity: 0; transform: scaleX(0); }
-    .nav-burger.open span:nth-child(3) { transform: translateY(-10px) rotate(-45deg); }
-
-    /* ─── MOBILE MENU ─── */
-    .mobile-menu {
-      display: none;
-      position: fixed;
-      top: var(--header-height);
-      left: 0;
-      right: 0;
-      bottom: 0;
-      z-index: 99;
-      background: var(--bg);
-      flex-direction: column;
-      justify-content: center;
-      padding: 0 40px 60px;
-      gap: 12px;
-    }
-
-    .mobile-menu.open { display: flex; }
-
-    .mobile-menu .lang-switch { align-self: flex-start; }
-
-    .mobile-nav-links {
-      list-style: none;
+      left: 0; top: 0;
+      width: 25%;
+      height: 100vh;
+      background: #1B1B1B;
+      padding: 38px 46px 46px;
       display: flex;
       flex-direction: column;
-      gap: 0;
+      z-index: 20;
     }
 
-    .mobile-nav-links li {
-      border-top: 1px solid rgba(255,60,0,0.15);
-    }
-
-    .mobile-nav-links li:last-child {
-      border-bottom: 1px solid rgba(255,60,0,0.15);
-    }
-
-    .mobile-nav-links a {
-      display: block;
-      padding: 22px 0;
-      color: var(--orange);
-      text-decoration: none;
-      font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif;
-      font-weight: 400;
-      font-size: 2rem;
-      letter-spacing: 0.01em;
-      text-transform: none;
-      transition: opacity 0.2s ease;
-    }
-
-    .mobile-nav-links a:hover { opacity: 0.6; }
-
-    /* ─── RESPONSIVE ─── */
-
-    .lang-switch {
+    .logo-row {
       display: flex;
-      align-items: stretch;
-      height: var(--logo-size);
-      border: 1.5px solid var(--orange);
+      align-items: center;
+      gap: 14px;
       flex-shrink: 0;
-      overflow: hidden;
     }
 
-    .lang-btn {
-      background: transparent;
-      border: none;
-      color: var(--orange);
+    .logo-icon {
+      width: 34px;
+      height: 34px;
+      flex-shrink: 0;
+    }
+
+    .author-name {
       font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif;
-      font-weight: 700;
-      font-size: 1rem;
-      letter-spacing: 0.04em;
-      cursor: pointer;
-      padding: 0 16px;
-      transition: background 0.2s ease, color 0.2s ease;
-    }
-
-    .lang-btn + .lang-btn {
-      border-left: 1.5px solid var(--orange);
-    }
-
-    .lang-btn.active {
-      background: var(--orange);
-      color: var(--bg);
-    }
-
-    .lang-btn:hover:not(.active) {
-      opacity: 0.65;
-    }
-
-    .lang-sep {
-      display: none;
-    }
-
-    /* ─── HERO ─── */
-    /* ─── PARALLAX STAGE ─── */
-    .parallax-stage {
-      height: 350vh;
+      font-weight: 500;
+      font-size: 19px;
+      color: #F4F1E8;
+      letter-spacing: -0.01em;
+      white-space: nowrap;
       position: relative;
     }
 
-    .parallax-panel {
-      position: sticky;
-      top: 0;
-      height: 100vh;
-      overflow: hidden;
-      background: var(--bg);
+    .name-primary { display: inline-block; clip-path: inset(0 0% 0 0); }
+
+    .name-alt {
+      position: absolute;
+      left: 0; top: 0;
+      white-space: nowrap;
+      clip-path: inset(0 100% 0 0);
     }
 
-    #hero-canvas {
+    @keyframes name-exit {
+      from { clip-path: inset(0 0% 0 0); }
+      to   { clip-path: inset(0 100% 0 0); }
+    }
+
+    @keyframes name-enter {
+      from { clip-path: inset(0 100% 0 0); }
+      to   { clip-path: inset(0 0% 0 0); }
+    }
+
+    .nav-date,
+    .nav-title {
+      white-space: nowrap;
+    }
+
+    /* ── NAV LIST — vertically centered in remaining sidebar space ── */
+    .nav {
+      flex-shrink: 0;
+      margin-top: auto;
+      margin-bottom: auto;
+    }
+
+    .nav-item {
+      display: flex;
+      align-items: baseline;
+      gap: 20px;
+      padding: 14px 8px;
+      border-bottom: 0.5px solid rgba(244, 241, 232, 0.18);
+      cursor: pointer;
+      user-select: none;
+      position: relative;
+    }
+
+    .nav-item:first-child {
+      border-top: 0.5px solid rgba(244, 241, 232, 0.18);
+    }
+
+    .nav-date {
+      font-family: 'Space Grotesk', sans-serif;
+      font-weight: 400;
+      font-size: 11px;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      color: #F4F1E8;
+      min-width: 64px;
+      flex-shrink: 0;
+    }
+
+    .nav-title {
+      font-family: 'Space Grotesk', sans-serif;
+      font-weight: 400;
+      font-size: 11px;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      color: #F4F1E8;
+    }
+
+    @keyframes marker-reveal {
+      from { clip-path: inset(0 100% 0 0); }
+      to   { clip-path: inset(0 0%   0 0); }
+    }
+
+    .nav-item.active {
+      background: #F4F1E8;
+      border-color: rgba(244, 241, 232, 0.12);
+      animation: marker-reveal 0.28s cubic-bezier(0.15, 0, 0.35, 1) both;
+    }
+
+    .nav-item.active .nav-date,
+    .nav-item.active .nav-title {
+      color: #1B1B1B;
+    }
+
+    .nav-item.contact .nav-title {
+      font-weight: 700;
+    }
+
+    /* ── CONTENT ── */
+    .content {
+      margin-left: 25%;
+      min-height: 160vh;
+      position: relative;
+    }
+
+    /* Photo — natural size, not cropped, tight shadow */
+    .photo-wrap {
       position: absolute;
-      top: 50%;
-      left: 0;
+      top: 55px;
+      left: 25%;
+      right: 10%;
+      z-index: 3;
+      filter: drop-shadow(0px 2px 3px rgba(0, 0, 0, 0.16));
+    }
+
+    .main-photo {
       width: 100%;
+      height: auto;
       display: block;
-      transform: translateY(-50%);
+    }
+
+    /* PaperSmall — sits on top of PaperBig, partially under photo */
+    .paper-small {
+      position: absolute;
+      top: calc(55px + 25vw);
+      left: 74%;
+      right: 3%;
+      aspect-ratio: 433 / 404;
+      background: url('images/PaperSmall1.png') center / cover;
+      z-index: 2;
+      transform: rotate(2deg);
+      filter: sepia(0.35) saturate(1.6) brightness(1.05) drop-shadow(0px 2px 4px rgba(0, 0, 0, 0.13));
+    }
+
+    /* PaperBig — full-format: height set to natural aspect ratio so nothing is cropped */
+    .paper-big {
+      position: absolute;
+      top: calc(55px + 26vw - 60px);
+      left: 10%;
+      right: 5%;
+      /* PaperBig1.png is 1023×1444; width ≈ 85% of 75vw = 63.75vw → height = 63.75vw × (1444/1023) */
+      height: 90vw;
+      background: url('images/PaperBig1.png') top center / contain no-repeat;
+      z-index: 1;
+      filter: drop-shadow(0px 1px 2px rgba(0, 0, 0, 0.10));
+    }
+
+    /* PhotoTextured 2 — portrait photo on top of PaperBig, left side, lower */
+    .photo-2-wrap {
+      position: absolute;
+      top: calc(55px + 50vw);
+      left: 8%;
+      width: 42%;
+      z-index: 2;
+      filter: drop-shadow(0px 2px 3px rgba(0, 0, 0, 0.18));
+    }
+
+    /* ── PROJECT PAGES ── */
+    .project-page {
+      position: relative;
+      padding-top: 40vh;
+      padding-left: 14%;
+      padding-right: 14%;
+      padding-bottom: 40px;
+      overflow-x: hidden;
+    }
+
+    .clay-factory-scene {
+      position: relative;
+    }
+
+    .port-scene {
+      position: relative;
+      margin-top: -25vh;
+    }
+
+    .port-paper-2 {
+      margin-top: 6px;
+      z-index: 3;
+    }
+
+    .port-paper-3 {
+      margin-top: 200px;
+      z-index: 2;
+    }
+    .port-paper-4 {
+      margin-top: 100px;
+      z-index: 1;
+    }
+    .port-paper-4 .clay-paper {
+      height: 1000px;
+    }
+    .port-paper-5 {
+      margin-top: 100px;
       z-index: 0;
     }
-
-    /* Growing image frame — starts below viewport, JS animates width + bottom */
-    .reveal-frame {
+    .port-paper-5 .clay-paper {
+      height: 1000px;
+    }
+    .port-paper-6 {
+      margin-top: 20px;
+      z-index: -1;
+    }
+    .port-paper-6 .clay-paper {
+      height: 1000px;
+    }
+    .port-paper-6-inner {
       position: absolute;
-      bottom: 0;
+      top: 65px;
+      left: 5.5%;
+      right: 5.5%;
+    }
+    .port-paper-6-text {
+      color: #1A1A1A;
+    }
+    .port-paper-6-body {
+      margin-top: 28px;
+      color: #1A1A1A;
+    }
+    .port-photos-row-p6 {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 28px;
+      margin-top: 28px;
+      width: 100%;
+    }
+    .port-photos-row-p6 img {
+      width: 88%;
+      height: auto;
+      display: block;
+      padding: clamp(5px, 1.5vw, 12px);
+      background: linear-gradient(145deg, #ffffff 0%, #f6f4ef 30%, #fdfcfa 55%, #eae6de 100%);
+      border-radius: 1px;
+      filter: drop-shadow(0px 1px 1px rgba(0,0,0,0.18)) drop-shadow(0px 5px 9px rgba(0,0,0,0.10));
+      transition: transform 0.38s cubic-bezier(0.25, 0.46, 0.45, 0.94), filter 0.38s ease;
+      cursor: pointer;
+    }
+    .port-photos-row-p6 img:hover {
+      transform: scale(1.02);
+      filter: drop-shadow(0px 4px 5px rgba(0,0,0,0.22)) drop-shadow(0px 18px 32px rgba(0,0,0,0.20));
+    }
+    .port-photo-9 {
+      display: block;
+      width: 88%;
+      height: auto;
+      margin: 28px auto 0;
+      padding: clamp(5px, 1.5vw, 12px);
+      background: linear-gradient(145deg, #ffffff 0%, #f6f4ef 30%, #fdfcfa 55%, #eae6de 100%);
+      border-radius: 1px;
+      filter: drop-shadow(0px 1px 1px rgba(0,0,0,0.18)) drop-shadow(0px 5px 9px rgba(0,0,0,0.10));
+      transition: transform 0.38s cubic-bezier(0.25, 0.46, 0.45, 0.94), filter 0.38s ease;
+      cursor: pointer;
+    }
+    .port-photo-9:hover {
+      transform: scale(1.02);
+      filter: drop-shadow(0px 4px 5px rgba(0,0,0,0.22)) drop-shadow(0px 18px 32px rgba(0,0,0,0.20));
+    }
+
+    .port-paper-3-inner {
+      position: absolute;
+      top: 0;
+      left: 5.5%;
+      right: 5.5%;
+    }
+    .port-paper-3-text {
+      color: #1A1A1A;
+    }
+    .port-photo-6 {
+      display: block;
+      width: 88%;
+      height: auto;
+      margin: 28px auto 0;
+      padding: clamp(5px, 1.5vw, 12px);
+      background: linear-gradient(145deg, #ffffff 0%, #f6f4ef 30%, #fdfcfa 55%, #eae6de 100%);
+      border-radius: 1px;
+      filter: drop-shadow(0px 1px 1px rgba(0,0,0,0.18)) drop-shadow(0px 5px 9px rgba(0,0,0,0.10));
+      transition: transform 0.38s cubic-bezier(0.25, 0.46, 0.45, 0.94), filter 0.38s ease;
+      cursor: pointer;
+    }
+    .port-photo-6:hover {
+      transform: scale(1.02);
+      filter: drop-shadow(0px 4px 5px rgba(0,0,0,0.22)) drop-shadow(0px 18px 32px rgba(0,0,0,0.20));
+    }
+    .port-photo-5 {
+      display: block;
+      width: 88%;
+      height: auto;
+      margin: 12px auto 0;
+      padding: clamp(5px, 1.5vw, 12px);
+      background: linear-gradient(145deg, #ffffff 0%, #f6f4ef 30%, #fdfcfa 55%, #eae6de 100%);
+      border-radius: 1px;
+      filter: drop-shadow(0px 1px 1px rgba(0,0,0,0.18)) drop-shadow(0px 5px 9px rgba(0,0,0,0.10));
+      transition: transform 0.38s cubic-bezier(0.25, 0.46, 0.45, 0.94), filter 0.38s ease;
+      cursor: pointer;
+    }
+    .port-photo-5:hover {
+      transform: scale(1.02);
+      filter: drop-shadow(0px 4px 5px rgba(0,0,0,0.22)) drop-shadow(0px 18px 32px rgba(0,0,0,0.20));
+    }
+    .port-paper-4-inner {
+      position: absolute;
+      top: 0;
+      left: 5.5%;
+      right: 5.5%;
+    }
+    .port-paper-4-text {
+      color: #1A1A1A;
+    }
+    .port-paper-4-body {
+      margin-top: 28px;
+      color: #1A1A1A;
+    }
+    .port-photo-15 {
+      display: block;
+      width: 88%;
+      height: auto;
+      margin: 28px auto 0;
+      padding: clamp(5px, 1.5vw, 12px);
+      background: linear-gradient(145deg, #ffffff 0%, #f6f4ef 30%, #fdfcfa 55%, #eae6de 100%);
+      border-radius: 1px;
+      filter: drop-shadow(0px 1px 1px rgba(0,0,0,0.18)) drop-shadow(0px 5px 9px rgba(0,0,0,0.10));
+      transition: transform 0.38s cubic-bezier(0.25, 0.46, 0.45, 0.94), filter 0.38s ease;
+      cursor: pointer;
+    }
+    .port-photo-15:hover {
+      transform: scale(1.02);
+      filter: drop-shadow(0px 4px 5px rgba(0,0,0,0.22)) drop-shadow(0px 18px 32px rgba(0,0,0,0.20));
+    }
+    .port-paper-5-inner {
+      position: absolute;
+      top: 0;
+      left: 5.5%;
+      right: 5.5%;
+    }
+    .port-paper-5-text {
+      color: #1A1A1A;
+    }
+    .port-photos-row-p5 {
+      display: flex;
+      align-items: flex-start;
+      gap: 2%;
+      margin-top: 28px;
+      margin-left: -10%;
+      width: 105%;
+    }
+    .port-photos-row-p5 img {
+      flex: 1;
+      min-width: 0;
+      height: auto;
+      display: block;
+      padding: clamp(5px, 1.5vw, 12px);
+      background: linear-gradient(145deg, #ffffff 0%, #f6f4ef 30%, #fdfcfa 55%, #eae6de 100%);
+      border-radius: 1px;
+      filter: drop-shadow(0px 1px 1px rgba(0,0,0,0.18)) drop-shadow(0px 5px 9px rgba(0,0,0,0.10));
+      transition: transform 0.38s cubic-bezier(0.25, 0.46, 0.45, 0.94), filter 0.38s ease;
+      cursor: pointer;
+    }
+    .port-photos-row-p5 img:hover {
+      transform: scale(1.02);
+      filter: drop-shadow(0px 4px 5px rgba(0,0,0,0.22)) drop-shadow(0px 18px 32px rgba(0,0,0,0.20));
+    }
+    .port-photos-row-3 {
+      display: flex;
+      align-items: flex-start;
+      gap: 1.5%;
+      margin-top: 28px;
+      margin-left: -18%;
+      width: calc(100% + 36%);
+    }
+    .port-photos-row-3 img {
+      flex: 1;
+      min-width: 0;
+      height: auto;
+      display: block;
+      padding: clamp(5px, 1.5vw, 12px);
+      background: linear-gradient(145deg, #ffffff 0%, #f6f4ef 30%, #fdfcfa 55%, #eae6de 100%);
+      border-radius: 1px;
+      filter: drop-shadow(0px 1px 1px rgba(0,0,0,0.18)) drop-shadow(0px 5px 9px rgba(0,0,0,0.10));
+      transition: transform 0.38s cubic-bezier(0.25, 0.46, 0.45, 0.94), filter 0.38s ease;
+      cursor: pointer;
+    }
+    .port-photos-row-3 img:hover {
+      transform: scale(1.045);
+      filter: drop-shadow(0px 4px 5px rgba(0,0,0,0.22)) drop-shadow(0px 18px 32px rgba(0,0,0,0.20));
+      position: relative;
+      z-index: 10;
+    }
+
+    .port-paper-inner {
+      position: absolute;
+      top: 9%;
+      left: 5.5%;
+      right: 5.5%;
+    }
+
+    .port-text-block {
+      display: flex;
+      gap: 8%;
+      color: #1A1A1A;
+      margin-bottom: 20px;
+    }
+
+    .port-body-text {
+      margin-top: 28px;
+    }
+
+    .port-photo-4 {
+      display: block;
+      width: 87%;
+      height: auto;
+      margin: 28px auto 0;
+      padding: clamp(5px, 1.5vw, 12px);
+      background: linear-gradient(145deg, #ffffff 0%, #f6f4ef 30%, #fdfcfa 55%, #eae6de 100%);
+      border-radius: 1px;
+      filter: drop-shadow(0px 1px 1px rgba(0,0,0,0.18)) drop-shadow(0px 5px 9px rgba(0,0,0,0.10));
+      transition: transform 0.38s cubic-bezier(0.25, 0.46, 0.45, 0.94), filter 0.38s ease;
+      cursor: pointer;
+    }
+
+    .port-photo-4:hover {
+      transform: scale(1.02);
+      filter: drop-shadow(0px 4px 5px rgba(0,0,0,0.22)) drop-shadow(0px 18px 32px rgba(0,0,0,0.20));
+    }
+
+    .port-photos-row {
+      position: relative;
+      z-index: 5;
+      display: flex;
+      align-items: flex-start;
+      gap: 1.5%;
+      margin-left: -11%;
+      width: 100%;
+    }
+
+    .port-photos-row img {
+      flex: 1;
+      min-width: 0;
+      height: auto;
+      display: block;
+      padding: clamp(5px, 1.5vw, 12px);
+      background: linear-gradient(145deg, #ffffff 0%, #f6f4ef 30%, #fdfcfa 55%, #eae6de 100%);
+      border-radius: 1px;
+      filter: drop-shadow(0px 1px 1px rgba(0,0,0,0.18)) drop-shadow(0px 5px 9px rgba(0,0,0,0.10));
+      transition: transform 0.38s cubic-bezier(0.25, 0.46, 0.45, 0.94),
+                  filter   0.38s ease;
+      cursor: pointer;
+    }
+
+    .port-photos-row img:hover {
+      transform: scale(1.045);
+      filter: drop-shadow(0px 4px 5px rgba(0,0,0,0.22))
+              drop-shadow(0px 18px 32px rgba(0,0,0,0.20));
+      position: relative;
+      z-index: 10;
+    }
+
+    .port-cover-wrap {
+      position: absolute;
+      top: 10vh;
+      left: 10%;
+      width: 68%;
+      z-index: 3;
+    }
+
+    .port-cover-wrap::after {
+      content: '';
+      position: absolute;
+      top: 3px;
+      bottom: 3px;
+      left: 100%;
+      width: 8px;
+      background: repeating-linear-gradient(
+        to right,
+        #e8e4da 0px,
+        #e8e4da 1px,
+        #c8c4ba 1px,
+        #c8c4ba 1.5px
+      );
+      border-radius: 0 1px 1px 0;
+      box-shadow: 2px 0 6px rgba(0,0,0,0.22), -1px 0 3px rgba(0,0,0,0.12);
+    }
+
+    .port-cover {
+      display: block;
+      width: 100%;
+      height: auto;
+      border-radius: 0 2px 2px 0;
+      box-shadow: 0 8px 48px rgba(0,0,0,0.45);
+      position: relative;
+      z-index: 1;
+    }
+
+    .port-photo-1 {
+      position: absolute;
+      bottom: -15%;
+      right: -18%;
+      width: 82%;
+      height: auto;
+      z-index: 10;
+      padding: clamp(5px, 1.5vw, 12px);
+      background: linear-gradient(145deg, #ffffff 0%, #f6f4ef 30%, #fdfcfa 55%, #eae6de 100%);
+      border-radius: 1px;
+      filter: drop-shadow(0px 1px 1px rgba(0,0,0,0.18)) drop-shadow(0px 5px 9px rgba(0,0,0,0.10));
+      transition: transform 0.38s cubic-bezier(0.25, 0.46, 0.45, 0.94),
+                  filter   0.38s ease;
+      cursor: pointer;
+    }
+
+    .port-photo-1:hover {
+      transform: scale(1.045);
+      filter: drop-shadow(0px 4px 5px rgba(0,0,0,0.22))
+              drop-shadow(0px 18px 32px rgba(0,0,0,0.20));
+      z-index: 20;
+    }
+
+    .clay-paper {
+      width: 100%;
+      height: auto;
+      display: block;
+      filter: drop-shadow(0px 1px 2px rgba(0, 0, 0, 0.12)) drop-shadow(0px 2px 5px rgba(0, 0, 0, 0.08));
+    }
+
+
+    /* ── PAPER SECTION WRAPPERS (flow-based, papers grow to fit content) ── */
+    .clay-paper-section {
+      position: relative;
+      z-index: 2;
+      margin-bottom: 0;
+    }
+    .clay-paper-section-1b {
+      transform: translateX(0);
+      z-index: 2;
+      /* margin-top set by JS based on intro section height */
+    }
+    .clay-paper-section-1c {
+      transform: translateX(0);
+      margin-top: -220px;
+      z-index: 4;
+    }
+    .clay-paper-section-1c .clay-paper-content {
+      padding-top: 224px; /* photos overlap 220px; gap to text = 224+36(margin) - 220 = 40px */
+    }
+    .clay-paper-behind-12 {
+      display: none;
+      position: relative;
+      z-index: 3;
+      height: 0;
+      overflow: visible;
+    }
+    .clay-paper-behind-12-fill {
+      position: absolute;
+      width: 100%;
+      height: 1060px;
+      background: linear-gradient(to bottom, #CBCBCB, #656565);
+      border: none;
+      border-radius: 4px;
+      top: 0;
+      transform: translateX(-8%) translateY(-20px);
+      opacity: 0.9;
+      pointer-events: none;
+      user-select: none;
+    }
+    .clay-paper-behind-12-fill::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      border-radius: 4px;
+      padding: 1px;
+      background: linear-gradient(to bottom, #D4D4D4, #454545);
+      -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+      -webkit-mask-composite: destination-out;
+      mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+      mask-composite: exclude;
+      pointer-events: none;
+      z-index: 0;
+    }
+    .clay-paper-behind-12-fill::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      border-radius: 4px;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.65' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+      background-size: 100% 100%;
+      background-repeat: no-repeat;
+      opacity: 0.35;
+      pointer-events: none;
+    }
+    .cbp12-content {
+      position: absolute;
+      top: 90px;
+      left: 68px;
+      right: 20px;
+      z-index: 1;
+      font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif;
+      color: #2A2A2A;
+      opacity: 0.8;
+      filter: blur(1.6px);
+    }
+    .cbp12-logo {
+      display: block;
+      width: 50px;
+      height: 50px;
+      margin-bottom: 40px;
+    }
+    .cbp12-title {
+      font-size: 24px;
+      font-weight: 500;
+      letter-spacing: -0.01em;
+      margin: 0 0 24px 0;
+      line-height: 1.1;
+    }
+    .cbp12-meta {
+      font-size: 13px;
+      font-weight: 400;
+      line-height: 2;
+      color: transparent;
+      margin: 0 0 24px 0;
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 4px;
+    }
+    .cbp12-meta > div {
+      color: transparent;
+      line-height: 1;
+      width: fit-content;
+      filter: url(#marker-roughen);
+    }
+    .cbp12-meta > div:nth-child(1) {
+      background: #1A1917;
+      padding: 5px 10px 4px 5px;
+      transform: rotate(-0.7deg);
+      transform-origin: left center;
+    }
+    .cbp12-meta > div:nth-child(2) {
+      background: #1D1C1A;
+      padding: 4px 8px 5px 5px;
+      transform: rotate(0.4deg);
+      transform-origin: left center;
+    }
+    .cbp12-meta > div:nth-child(3) {
+      background: #191816;
+      padding: 6px 7px 3px 5px;
+      transform: rotate(-0.5deg);
+      transform-origin: left center;
+    }
+    .cbp12-author {
+      font-size: 13px;
+      font-weight: 400;
+      color: transparent;
+      width: fit-content;
+      background: #1B1A18;
+      padding: 4px 9px 5px 5px;
+      line-height: 1;
+      transform: rotate(0.5deg);
+      transform-origin: left center;
+      filter: url(#marker-roughen);
+    }
+    .clay-paper-bg {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: fill;
+      z-index: 0;
+      filter: drop-shadow(0px 1px 2px rgba(0, 0, 0, 0.12)) drop-shadow(0px 2px 5px rgba(0, 0, 0, 0.08));
+      pointer-events: none;
+      user-select: none;
+    }
+    .clay-paper-content {
+      position: relative;
+      z-index: 1;
+      padding: 11% 9% 16%;
+    }
+
+    .clay-text-block-2,
+    .clay-text-block-3,
+    .clay-text-block-4,
+    .clay-text-block-5 {
+      color: #1A1A1A;
+      overflow-wrap: break-word;
+    }
+    .clay-text-block-2 {
+      margin-bottom: 36px;
+    }
+    .clay-text-block-2 .clay-paragraph {
+      margin-bottom: 24px;
+    }
+    .clay-text-block-3 {
+      margin-top: 36px;
+    }
+    .clay-text-block-4 {
+      margin-top: 36px;
+      margin-bottom: 36px;
+    }
+    .clay-text-block-5 {
+      margin-top: 36px;
+    }
+
+    .clay-photos-row-2 {
+      position: relative;
+      z-index: 5;
+      display: flex;
+      align-items: flex-start;
+      gap: 3%;
+      margin: -90px 3% -90px 5%;
+    }
+    .clay-photos-row-2 img {
+      flex: 1;
+      min-width: 0;
+      height: auto;
+      display: block;
+      padding: clamp(5px, 1.5vw, 12px);
+      background: linear-gradient(145deg, #ffffff 0%, #f6f4ef 30%, #fdfcfa 55%, #eae6de 100%);
+      border-radius: 1px;
+      filter: drop-shadow(0px 1px 1px rgba(0,0,0,0.18)) drop-shadow(0px 5px 9px rgba(0,0,0,0.10));
+    }
+    .clay-photos-row-2 img:first-child {
+    }
+    .clay-photos-row-2 img:last-child {
+      position: relative;
+      z-index: 1;
+    }
+
+    .clay-photos-row-3 {
+      position: relative;
+      z-index: 5;
+      display: flex;
+      align-items: flex-start;
+      gap: 1.5%;
+      margin: -60px 5% 0 5%;
+    }
+    .clay-photos-row-3 img {
+      flex: 1;
+      min-width: 0;
+      height: auto;
+      display: block;
+      padding: clamp(5px, 1.5vw, 12px);
+      background: linear-gradient(145deg, #ffffff 0%, #f6f4ef 30%, #fdfcfa 55%, #eae6de 100%);
+      border-radius: 1px;
+      filter: drop-shadow(0px 1px 1px rgba(0,0,0,0.18)) drop-shadow(0px 5px 9px rgba(0,0,0,0.10));
+    }
+    .clay-photos-row-3 img:first-child {
+      position: relative;
+      z-index: 1;
+    }
+
+    .clay-photo-4 {
+      display: block;
+      width: 95%;
+      height: auto;
+      margin: 0 auto;
+      padding: clamp(5px, 1.5vw, 12px);
+      background: linear-gradient(145deg, #ffffff 0%, #f6f4ef 30%, #fdfcfa 55%, #eae6de 100%);
+      border-radius: 1px;
+      filter: drop-shadow(0px 1px 1px rgba(0,0,0,0.18)) drop-shadow(0px 5px 9px rgba(0,0,0,0.10));
+    }
+
+    .clay-photo-7 {
+      display: block;
+      width: 95%;
+      height: auto;
+      margin: 0 auto;
+      padding: clamp(5px, 1.5vw, 12px);
+      background: linear-gradient(145deg, #ffffff 0%, #f6f4ef 30%, #fdfcfa 55%, #eae6de 100%);
+      border-radius: 1px;
+      filter: drop-shadow(0px 1px 1px rgba(0,0,0,0.18)) drop-shadow(0px 5px 9px rgba(0,0,0,0.10));
+    }
+
+    .clay-photo-1 {
+      position: absolute;
+      top: 10vh;
+      left: 19%;
+      width: 56%;
+      height: auto;
+      z-index: 3;
+      padding: clamp(5px, 1.5vw, 12px);
+      background: linear-gradient(145deg, #ffffff 0%, #f6f4ef 30%, #fdfcfa 55%, #eae6de 100%);
+      border-radius: 1px;
+      filter: drop-shadow(0px 1px 1px rgba(0,0,0,0.18)) drop-shadow(0px 5px 9px rgba(0,0,0,0.10));
+    }
+
+    .clay-photos-row {
+      position: absolute;
+      left: 12%;
+      right: 24%;
+      display: flex;
+      align-items: flex-start;
+      gap: 1.5%;
+      z-index: 5;
+    }
+
+    .clay-photos-row img {
+      flex: 1;
+      min-width: 0;
+      height: auto;
+      display: block;
+      padding: clamp(5px, 1.5vw, 12px);
+      background: linear-gradient(145deg, #ffffff 0%, #f6f4ef 30%, #fdfcfa 55%, #eae6de 100%);
+      border-radius: 1px;
+      filter: drop-shadow(0px 1px 1px rgba(0,0,0,0.18)) drop-shadow(0px 5px 9px rgba(0,0,0,0.10));
+    }
+    .clay-photos-row img:first-child {
+    }
+    .clay-photos-row img:last-child {
+    }
+
+    /* ── photo hover lift ── */
+    .clay-photos-row img,
+    .clay-photo-4,
+    .clay-photos-row-2 img,
+    .clay-photo-7,
+    .clay-photos-row-3 img {
+      position: relative; /* needed so z-index works in flex rows */
+    }
+    .clay-photo-1,
+    .clay-photos-row img,
+    .clay-photo-4,
+    .clay-photos-row-2 img,
+    .clay-photo-7,
+    .clay-photos-row-3 img {
+      transition: transform 0.38s cubic-bezier(0.25, 0.46, 0.45, 0.94),
+                  filter   0.38s ease;
+      cursor: pointer;
+    }
+    .clay-photo-1:hover,
+    .clay-photos-row img:hover,
+    .clay-photo-4:hover,
+    .clay-photos-row-2 img:hover,
+    .clay-photo-7:hover,
+    .clay-photos-row-3 img:hover {
+      transform: scale(1.045);
+      filter: drop-shadow(0px 4px 5px rgba(0,0,0,0.22))
+              drop-shadow(0px 18px 32px rgba(0,0,0,0.20));
+      z-index: 20;
+    }
+
+    /* ── language switch ── */
+    .lang-switch {
+      position: fixed;
+      top: 22px;
+      right: 28px;
+      z-index: 1500;
+      display: flex;
+      align-items: center;
+    }
+    .lang-switch::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0;
+      width: 32px; height: 32px;
+      background: #F4F1E8;
+      transition: transform 0.28s cubic-bezier(0.15, 0, 0.35, 1);
+      pointer-events: none;
+    }
+    .lang-switch[data-active="en"]::before {
+      transform: translateX(32px);
+    }
+    .lang-btn {
+      position: relative;
+      z-index: 1;
+      background: none;
+      border: none;
+      width: 32px; height: 32px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 0;
+      color: rgba(255,255,255,0.38);
+      font-size: 11px;
+      letter-spacing: 0.05em;
+      font-family: 'Space Grotesk', sans-serif;
+      font-weight: 400;
+      text-transform: uppercase;
+      cursor: pointer;
+      transition: color 0.2s;
+      line-height: 1;
+    }
+    .lang-btn.is-active { color: #1B1B1B; }
+    .lang-btn:hover:not(.is-active) { color: rgba(255,255,255,0.65); }
+    .lang-sep { display: none; }
+
+    /* ── lightbox ── */
+    .clay-lb {
+      position: fixed;
+      inset: 0;
+      z-index: 2000;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.3s ease;
+    }
+    .clay-lb.is-open {
+      opacity: 1;
+      pointer-events: all;
+    }
+    .clay-lb-backdrop {
+      position: absolute;
+      inset: 0;
+      background: rgba(8, 8, 8, 0.93);
+    }
+    .clay-lb-img-wrap {
+      position: relative;
+      z-index: 1;
+      max-width: 88vw;
+      max-height: 88vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .clay-lb-img {
+      max-width: 88vw;
+      max-height: 88vh;
+      width: auto;
+      height: auto;
+      display: block;
+      box-shadow: 0 24px 70px rgba(0,0,0,0.65);
+      transition: opacity 0.22s ease;
+    }
+    .clay-lb-img.is-loading { opacity: 0; }
+    .clay-lb-close {
+      position: absolute;
+      top: 22px;
+      right: 26px;
+      z-index: 2;
+      background: none;
+      border: none;
+      color: rgba(255,255,255,0.65);
+      font-size: 26px;
+      line-height: 1;
+      cursor: pointer;
+      padding: 8px;
+      transition: color 0.2s;
+    }
+    .clay-lb-close:hover { color: #fff; }
+    .clay-lb-prev,
+    .clay-lb-next {
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      z-index: 2;
+      background: #F4F1E8;
+      border: none;
+      width: 44px;
+      height: 44px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      padding: 0;
+      transition: background 0.2s;
+      user-select: none;
+      border-radius: 0;
+    }
+    .clay-lb-prev { left: 24px; }
+    .clay-lb-next { right: 24px; }
+    .clay-lb-prev:hover,
+    .clay-lb-next:hover { background: #fff; }
+    .clay-lb-counter {
+      position: absolute;
+      bottom: 22px;
       left: 50%;
       transform: translateX(-50%);
       z-index: 2;
-      overflow: hidden;
-      width: 33.333vw;
-      height: auto;
-    }
-
-
-    /* ─── GRAIN ─── */
-    #grain-canvas {
-      position: fixed;
-      inset: 0;
-      width: 100vw;
-      height: 100vh;
-      z-index: 9999;
-      pointer-events: none;
-      opacity: 0.045;
-    }
-
-    .hero-subtitle {
-      position: absolute;
-      bottom: var(--ticker-height);
-      left: 50%;
-      transform: translateX(-50%);
+      color: rgba(255,255,255,0.45);
       font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif;
-      font-weight: 400;
-      font-size: 1.1rem;
-      letter-spacing: 0.01em;
-      color: var(--orange);
-      text-transform: none;
+      font-size: 12px;
+      letter-spacing: 0.1em;
       white-space: nowrap;
-      text-align: center;
-      animation: subtitle-bounce 1.8s ease-in-out infinite;
-      padding: 0 20px;
-      height: var(--logo-size);
-      display: flex;
-      align-items: center;
-      transition: background 0.4s ease, color 0.4s ease;
     }
 
-    .hero-subtitle.work-active {
-      background: var(--orange);
-      color: var(--bg);
-    }
-
-
-    /* ─── SCROLL INDICATORS ─── */
-    .scroll-indicator {
+    .clay-text-block {
       position: absolute;
-      bottom: var(--ticker-height);
-      width: var(--logo-size);
-      height: var(--logo-size);
-      background: var(--orange);
+      left: 18%;
+      right: 18%;
+      z-index: 2;
       display: flex;
-      align-items: center;
-      justify-content: center;
-      color: var(--bg);
-      animation: scroll-bounce 1.8s ease-in-out infinite;
-      opacity: 1;
-      z-index: 50;
-      text-decoration: none;
+      gap: 8%;
+      color: #1A1A1A;
     }
 
-
-    .scroll-indicator.left  { left: 40px; }
-    .scroll-indicator.right { right: 40px; }
-
-    .scroll-indicator svg {
-      width: 20px;
-      height: 20px;
-    }
-
-    @keyframes scroll-bounce {
-      0%, 100% { transform: translateY(0); }
-      50%       { transform: translateY(6px); }
-    }
-
-    @keyframes subtitle-bounce {
-      0%, 100% { transform: translateX(-50%) translateY(0); }
-      50%       { transform: translateX(-50%) translateY(6px); }
-    }
-
-
-    /* ─── SHARED SECTION STYLES ─── */
-    .section-inner {
-      padding: 120px 80px;
-    }
-
-    #work,
-    #about,
-    #contact {
-      scroll-margin-top: var(--header-height);
-    }
-
-    /* ─── CAROUSEL INSIDE FRAME ─── */
-    .work-grid {
-      display: flex;
-      gap: 3px;
-      height: auto;
-      overflow-x: hidden;
-      scroll-snap-type: none;
-      scrollbar-width: none;
-      cursor: default;
-      padding: 0 10vw 0 37.5vw;
-    }
-
-    .work-grid::-webkit-scrollbar { display: none; }
-
-    .work-card {
-      flex: 0 0 27.5vw;
-      scroll-snap-align: start;
+    .clay-text-left {
+      flex: 0 0 26%;
       display: flex;
       flex-direction: column;
-      text-decoration: none;
-      color: inherit;
-      transition: opacity 0.6s ease;
     }
 
-    .work-item {
-      overflow: hidden;
-      cursor: pointer;
-      position: relative;
-      width: 100%;
-      aspect-ratio: 3 / 2;
-      box-shadow: 0 4px 16px rgba(0, 0, 0, 0.12), 0 1px 4px rgba(0, 0, 0, 0.08);
-    }
-
-    .work-item img {
-      width: 100%;
-      height: 100%;
-      display: block;
-      object-fit: cover;
-      object-position: 50% 50%;
-      filter: grayscale(100%);
-      transition: filter 0.4s ease;
-    }
-
-    .work-card:not(.work-in-progress):hover .work-item img {
-      filter: grayscale(0%);
-    }
-
-    .work-item-title {
-      display: inline-flex;
-      align-items: center;
-      position: relative;
-      overflow: hidden;
-      isolation: isolate;
+    .clay-title {
       font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif;
-      font-weight: 400;
-      font-size: 1rem;
-      letter-spacing: 0.06em;
-      text-transform: none;
-      color: var(--orange);
-      padding: 0 16px;
-      height: var(--logo-size);
-      margin-top: 12px;
-      transition: color 0.4s ease;
+      font-weight: 500;
+      font-size: 38px;
+      line-height: 1.05;
+      margin-bottom: 44px;
     }
 
-    .work-item-title::before {
-      content: '';
-      position: absolute;
-      inset: 0;
-      background: var(--orange);
-      transform: scaleX(0);
-      transform-origin: left;
-      transition: transform 0.4s ease;
-      z-index: -1;
-    }
-
-    .work-card:not(.work-in-progress):hover .work-item-title {
-      color: var(--bg);
-    }
-
-    .work-card:not(.work-in-progress):hover .work-item-title::before {
-      transform: scaleX(1);
-    }
-
-    /* ─── WORK IN PROGRESS CARDS ─── */
-
-    .work-in-progress {
-      pointer-events: none;
-      cursor: default;
-    }
-
-    .work-in-progress .work-item img {
-      filter: grayscale(100%) blur(16px) brightness(0.65);
-    }
-
-    .work-in-progress .work-item::after {
-      content: '';
-      position: absolute;
-      inset: 0;
-      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='200' height='200' filter='url(%23n)'/%3E%3C/svg%3E");
-      background-size: 200px 200px;
-      opacity: 0.35;
-      mix-blend-mode: overlay;
-    }
-
-    .work-in-progress .work-item-title {
-      opacity: 0.45;
-    }
-
-    /* ─── ABOUT ─── */
-    #about {
-    }
-
-    #about .section-inner {
-      display: flex;
-      flex-direction: column;
-      gap: 40px;
-      padding-top: 60px;
-      padding-bottom: 0;
-    }
-
-    .about-profile {
-      width: 100%;
-      display: block;
-      line-height: 0;
-    }
-
-    .about-profile img {
-      width: 100%;
-      height: auto;
-      display: block;
-    }
-
-    .about-label {
-      display: block;
-      width: 100%;
-      max-width: clamp(680px, 72vw, 960px);
-      margin: 0 auto;
-      text-align: center;
-      font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif;
-      font-weight: 400;
-      font-size: clamp(36px, 5vw, 64px);
-      letter-spacing: -0.02em;
-      line-height: 1;
-      text-transform: none;
-      color: var(--fg);
-      /* reset h2 browser defaults */
-      padding: 0;
-    }
-
-    .about-content {
-      padding-top: 0;
-      width: 100%;
-      max-width: clamp(680px, 72vw, 960px);
-      margin: 0 auto;
-    }
-
-    .about-body {
-      font-family: 'Lato', sans-serif;
-      font-weight: 400;
-      font-size: 1.05rem;
-      letter-spacing: 0em;
-      line-height: 1.75;
-      color: #222222;
-      margin-bottom: 32px;
-    }
-
-    .about-body:last-child {
+    .clay-meta {
       margin-bottom: 0;
+      padding: 8px 0;
+      border-bottom: 0.5px solid rgba(26, 26, 26, 0.18);
+    }
+    .clay-meta:last-child {
+      margin-bottom: 18px;
+    }
+    .clay-title + .clay-meta {
+      margin-top: auto;
+      border-top: 0.5px solid rgba(26, 26, 26, 0.18);
     }
 
-    /* ─── CONTACT ─── */
-    #contact {
-      background: var(--orange);
-    }
-
-    #contact .contact-label {
-      color: var(--bg);
-    }
-
-    #contact .contact-row {
-      color: var(--bg);
-    }
-
-    #contact a.contact-row:hover {
-      opacity: 0.5;
-    }
-
-    #contact .section-inner {
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 64px;
-    }
-
-    .contact-label {
-      display: inline-block;
-      font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif;
+    .clay-meta-label {
+      font-family: 'Source Sans 3', sans-serif;
       font-weight: 400;
-      font-size: clamp(36px, 5vw, 64px);
-      letter-spacing: -0.02em;
-      line-height: 1;
-      text-transform: none;
-      color: var(--fg);
-      margin: 0;
-      padding: 0;
+      font-size: 12px;
+      color: #1A1A1A;
     }
 
-    /* ── Accessibility ── */
-    :focus-visible {
-      outline: 2px solid var(--orange);
-      outline-offset: 3px;
-    }
-    .skip-link {
-      position: absolute;
-      top: -100%;
-      left: 0;
-      z-index: 99999;
-      padding: 8px 20px;
-      background: var(--orange);
-      color: var(--bg);
-      font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif;
-      font-size: 0.9rem;
-      text-decoration: none;
-      text-transform: none;
+    .clay-meta-value {
+      font-family: 'Space Grotesk', sans-serif;
+      font-weight: 400;
+      font-size: 11px;
       letter-spacing: 0.05em;
-    }
-    .skip-link:focus { top: 0; }
-
-    .contact-details {
-      display: flex;
-      justify-content: center;
+      text-transform: uppercase;
+      color: #1A1A1A;
     }
 
-    .contact-table {
-      display: grid;
-      grid-template-columns: auto auto;
-      column-gap: clamp(60px, 10vw, 160px);
-      row-gap: 10px;
+    .clay-text-right {
+      flex: 1;
     }
 
-    .contact-row {
-      font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif;
-      font-weight: 400;
-      font-size: clamp(0.95rem, 1.8vw, 1.2rem);
-      letter-spacing: 0.02em;
-      text-transform: none;
-      color: var(--orange);
-      text-decoration: none;
-      transition: opacity 0.2s ease;
+    .clay-paragraph {
+      font-family: 'Source Sans 3', sans-serif;
+      font-size: 13px;
+      line-height: 1.65;
+      color: #1A1A1A;
+      text-align: justify;
+      margin-bottom: 18px;
     }
 
-    .contact-value {
-      text-align: right;
+    /* ── LANDING STATE ── */
+    .logo-row { cursor: pointer; }
+
+    .content:not(.is-landing) .photo-wrap,
+    .content:not(.is-landing) .photo-2-wrap,
+    .content:not(.is-landing) .paper-big,
+    .content:not(.is-landing) .paper-small {
+      display: none;
     }
 
-    a.contact-row:hover {
-      opacity: 0.6;
-    }
+    /* ── HAMBURGER — desktop hidden ── */
+    .hamburger { display: none; }
+    .nav-lang-switch { display: none; }
 
-    /* ─── FOOTER ─── */
-    footer {
-      padding: 32px 40px;
-      border-top: 1px solid rgba(255, 60, 0, 0.1);
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-    }
-
-    .footer-text {
-      font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif;
-      font-weight: 400;
-      font-size: 1rem;
-      letter-spacing: 0em;
-      color: var(--orange);
-      opacity: 0.35;
-    }
-
-    /* ─── MOBILE ─── */
+    /* ── MOBILE ── */
     @media (max-width: 768px) {
-      nav { padding: 0 24px; }
-      .nav-links { display: none; }
-      .nav-burger { display: flex; }
-      .nav-right .lang-switch { display: none; }
-
-      /* Disable parallax on mobile — show as normal section */
-      .parallax-stage { height: auto; }
-      .parallax-panel { position: relative; height: auto; overflow: visible; padding-top: var(--nav-height); padding-bottom: 24px; }
-      #hero-canvas { position: relative; top: auto; transform: none; height: auto; width: 100%; }
-      .reveal-frame { position: relative; left: auto; bottom: auto; transform: none; width: 100% !important; overflow: visible; margin-top: 48px; }
-
-      /* Horizontal swipe carousel — card centered with peek of adjacent cards */
-      .work-grid { overflow-x: auto; scroll-snap-type: x mandatory; -webkit-overflow-scrolling: touch; padding: 0 8vw; gap: 12px; }
-      .work-card { flex: 0 0 84vw; scroll-snap-align: center; opacity: 1 !important; }
-      .work-item-title { text-align: center; }
-      .mobile-nav-links a { padding-left: 16px; padding-right: 16px; }
-
-      #about .section-inner  { padding-left: 10vw; padding-right: 10vw; }
-      .about-label { text-align: center; }
-      .about-content { width: 100%; padding: 0; }
-      .about-body { font-size: 0.9rem; }
-
-      #contact .section-inner { padding-left: 10vw; padding-right: 10vw; }
-      .contact-table {
-        grid-template-columns: 1fr;
-        row-gap: 0;
+      .sidebar {
+        width: 100%;
+        height: auto;
+        padding: 14px 20px;
+        flex-direction: row;
+        align-items: center;
+        justify-content: space-between;
       }
-      .contact-table .contact-row:nth-child(odd) {
-        opacity: 0.5;
-        margin-top: 20px;
-      }
-      .contact-table .contact-row:first-child { margin-top: 0; }
-      .contact-value { text-align: left; }
 
-      footer { flex-direction: column; gap: 6px; padding: 24px; text-align: center; }
+      .logo-icon { width: 26px; height: 26px; }
+      .author-name { font-size: 16px; }
+
+      .hamburger {
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        gap: 5px;
+        cursor: pointer;
+        background: none;
+        border: none;
+        padding: 4px;
+        flex-shrink: 0;
+      }
+
+      .hamburger span {
+        display: block;
+        width: 22px;
+        height: 1.5px;
+        background: #F4F1E8;
+        transition: transform 0.22s ease, opacity 0.22s ease;
+      }
+
+      .hamburger.open span:nth-child(1) { transform: translateY(6.5px) rotate(45deg); }
+      .hamburger.open span:nth-child(2) { opacity: 0; }
+      .hamburger.open span:nth-child(3) { transform: translateY(-6.5px) rotate(-45deg); }
+
+      .nav {
+        display: none;
+        position: fixed;
+        top: 54px;
+        left: 0;
+        right: 0;
+        background: #1B1B1B;
+        padding: 0 20px 20px;
+        margin: 0;
+        z-index: 50;
+        border-bottom: 1px solid rgba(244, 241, 232, 0.12);
+        box-shadow: 0 8px 20px rgba(0, 0, 0, 0.08);
+      }
+
+      .nav.open { display: block; }
+
+      .content {
+        margin-left: 0;
+        padding-top: 54px;
+        min-height: auto;
+        display: flex;
+        flex-direction: column;
+      }
+
+      .photo-wrap,
+      .photo-2-wrap,
+      .paper-big,
+      .paper-small {
+        position: relative;
+        top: auto; left: auto; right: auto; bottom: auto;
+        width: auto; height: auto;
+        z-index: auto;
+        transform: none;
+      }
+
+      .photo-wrap {
+        order: 1;
+        width: 92%;
+        align-self: center;
+        margin: 20px auto 0;
+        filter: drop-shadow(0px 2px 3px rgba(0, 0, 0, 0.16));
+      }
+
+      .photo-2-wrap {
+        order: 2;
+        width: 75%;
+        align-self: center;
+        margin: 24px auto 0;
+        filter: drop-shadow(0px 2px 3px rgba(0, 0, 0, 0.18));
+      }
+
+      .paper-big {
+        order: 3;
+        width: 92%;
+        height: auto;
+        aspect-ratio: 1023 / 1444;
+        background-size: contain;
+        background-position: top center;
+        margin: 16px auto 40px;
+        align-self: center;
+        filter: drop-shadow(0px 1px 2px rgba(0, 0, 0, 0.10));
+      }
+
+      .paper-small { display: none; }
+
+      /* ── mobile lang switch in nav ── */
+      .lang-switch { display: none; }
+
+      .nav-lang-switch {
+        position: relative;
+        display: flex;
+        align-items: center;
+        padding: 16px 0 6px;
+        margin-top: 10px;
+        border-top: 0.5px solid rgba(244, 241, 232, 0.14);
+      }
+      .nav-lang-switch::before {
+        content: '';
+        position: absolute;
+        top: calc(50% + 5px); left: 0;
+        transform: translateY(-50%) translateX(0);
+        width: 32px; height: 32px;
+        background: #F4F1E8;
+        transition: transform 0.28s cubic-bezier(0.15, 0, 0.35, 1);
+        pointer-events: none;
+      }
+      .nav-lang-switch[data-active="en"]::before {
+        transform: translateY(-50%) translateX(32px);
+      }
+      .nav-lang-switch .lang-btn {
+        position: relative;
+        z-index: 1;
+        background: none;
+        border: none;
+        width: 32px; height: 32px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 0;
+        color: rgba(244, 241, 232, 0.38);
+        font-size: 11px;
+        letter-spacing: 0.05em;
+        font-family: 'Space Grotesk', sans-serif;
+        font-weight: 400;
+        text-transform: uppercase;
+        cursor: pointer;
+        transition: color 0.2s;
+        line-height: 1;
+      }
+      .nav-lang-switch .lang-btn.is-active { color: #1B1B1B; }
+      .nav-lang-switch .lang-btn:hover:not(.is-active) { color: rgba(244, 241, 232, 0.6); }
+      .nav-lang-switch .lang-sep { display: none; }
+
+      .project-page[hidden] { display: none !important; }
+
+      /* ── Clay Factory mobile layout ── */
+      .project-page {
+        padding-top: 80px;
+        padding-left: 0;
+        padding-right: 0;
+        display: flex;
+        flex-direction: column;
+      }
+
+      .clay-factory-scene { position: static; min-height: 0; }
+      .port-scene { position: static; min-height: 0; }
+      .clay-paper { display: none; }
+
+      /* ── Port Dhaka mobile layout ── */
+
+      /* Reset desktop scene margins that would create large gaps */
+      .port-paper-3, .port-paper-4, .port-paper-5, .port-paper-6 { margin-top: 0; }
+
+      /* Paper 2 inner */
+      .port-paper-inner {
+        position: static !important;
+        top: auto !important;
+        padding: 0;
+      }
+
+      /* Papers 3–6 inners */
+      .port-paper-3-inner,
+      .port-paper-4-inner,
+      .port-paper-5-inner,
+      .port-paper-6-inner {
+        position: static !important;
+        top: auto !important;
+        left: auto !important;
+        right: auto !important;
+        width: 100%;
+      }
+
+      /* Cover */
+      .port-cover-wrap {
+        position: static !important;
+        width: calc(100% - 24px);
+        margin: 20px 12px -36px;
+        z-index: 5;
+        order: -2;
+      }
+      .port-cover-wrap::after { display: none; }
+      .port-photo-1 { display: none; }
+
+      /* ─ Paper 2 ─ */
+      .port-text-block {
+        position: relative;
+        flex-direction: column;
+        padding: 54px 12% 40px;
+        gap: 28px;
+        background: #F5F2EA;
+        border-radius: 3px;
+        margin: 6px 0 0;
+      }
+
+      /* Photos 2+3 — overlap text above and body-text below */
+      .port-photos-row {
+        position: relative;
+        z-index: 5;
+        padding: 0;
+        margin-left: 0;
+        gap: 4px;
+        margin-top: -36px;
+        margin-bottom: -52px;
+      }
+      .port-photos-row img { flex: 1; min-width: 0; }
+
+      /* Body paragraph p1 — cream paper */
+      .port-body-text {
+        position: relative;
+        margin-top: 0;
+        padding: 72px 12% 40px;
+        background: #F5F2EA;
+        border-radius: 3px;
+      }
+
+      /* Photo 4 — overlaps body-text above, extends into paper 3 */
+      .port-photo-4 {
+        display: block;
+        position: relative;
+        z-index: 5;
+        width: calc(100% - 24px);
+        height: auto;
+        margin: -36px 12px -52px;
+      }
+
+      /* ─ Paper 3 ─ */
+      .port-paper-3-text {
+        position: relative;
+        padding: 72px 12% 40px;
+        background: #F5F2EA;
+        border-radius: 3px;
+        margin: 0;
+      }
+
+      /* Photo 6 — overlaps paper-3 text */
+      .port-photo-6 {
+        display: block;
+        position: relative;
+        z-index: 5;
+        width: calc(100% - 24px);
+        height: auto;
+        margin: -36px 12px 8px;
+      }
+
+      /* Photo 5 — extends into paper 4 */
+      .port-photo-5 {
+        display: block;
+        position: relative;
+        z-index: 5;
+        width: calc(100% - 24px);
+        height: auto;
+        margin: 0 12px -52px;
+      }
+
+      /* ─ Paper 4 ─ */
+      .port-paper-4-text {
+        position: relative;
+        padding: 72px 12% 40px;
+        background: #F5F2EA;
+        border-radius: 3px;
+        margin: 0;
+      }
+
+      /* Photos row 3 (7,8,10) — overlap text above and body-p4 below */
+      .port-photos-row-3 {
+        position: relative;
+        z-index: 5;
+        margin-left: 0;
+        width: 100%;
+        gap: 4px;
+        margin-top: -36px;
+        margin-bottom: -52px;
+        transform: none;
+        flex-direction: row;
+      }
+      .port-photos-row-3 img { flex: 1; min-width: 0; }
+
+      /* Body paragraph p4 — cream paper */
+      .port-paper-4-body {
+        position: relative;
+        margin-top: 0 !important;
+        padding: 72px 12% 40px;
+        background: #F5F2EA;
+        border-radius: 3px;
+      }
+
+      /* Photo 15 — overlaps body-p4, extends into paper 5 */
+      .port-photo-15 {
+        display: block;
+        position: relative;
+        z-index: 5;
+        width: calc(100% - 24px);
+        height: auto;
+        margin: -36px 12px -52px;
+      }
+
+      /* ─ Paper 5 ─ */
+      .port-paper-5-text {
+        position: relative;
+        padding: 72px 12% 0;
+        background: #F5F2EA;
+        border-radius: 3px;
+        margin: 0;
+      }
+
+      /* Photos row p5 (14,17) — exits cream bottom, overlaps into paper 6 */
+      .port-photos-row-p5 {
+        position: relative;
+        z-index: 5;
+        margin-left: 0;
+        width: 100%;
+        gap: 8px;
+        margin-top: 24px;
+        margin-bottom: -52px;
+      }
+      .port-photos-row-p5 img { flex: 1; min-width: 0; }
+
+      /* ─ Paper 6 ─ */
+      .port-paper-6-text {
+        position: relative;
+        padding: 72px 12% 40px;
+        background: #F5F2EA;
+        border-radius: 3px;
+        margin: 0;
+      }
+
+      /* Photo 9 — inside cream */
+      .port-photo-9 {
+        display: block;
+        width: 100%;
+        height: auto;
+        margin: 24px 0 0;
+      }
+
+      /* Body-p7 — inside cream */
+      .port-paper-6-body { margin-top: 24px; }
+
+      /* Photos row p6 (11,16) — stacked inside cream */
+      .port-photos-row-p6 {
+        flex-direction: column;
+        gap: 16px;
+        margin-top: 24px;
+        width: 100%;
+        align-items: stretch;
+      }
+      .port-photos-row-p6 img { width: 100%; height: auto; }
+
+      /* 1st: horizontal photo */
+      .clay-photo-1 {
+        position: static !important;
+        width: calc(100% - 24px);
+        margin: 20px 12px -36px;
+        z-index: 5;
+        order: -2;
+      }
+
+      /* 2nd: title + essay on cream paper */
+      .clay-text-block {
+        position: static !important;
+        top: auto !important; left: auto !important; right: auto !important;
+        flex-direction: column;
+        padding: 54px 15% 40px;
+        gap: 28px;
+        background: #F5F2EA;
+        border-radius: 3px;
+        margin: 0;
+        order: -1;
+        z-index: 2;
+      }
+
+      /* 3rd+: portrait duo — side by side, overlap BOTH papers */
+      .clay-photos-row {
+        position: relative !important;
+        top: auto !important; left: auto !important; right: auto !important;
+        flex-direction: row;
+        gap: 8px;
+        margin: -40px 28px -60px;
+        z-index: 5;
+      }
+      .clay-photos-row img { width: auto; }
+
+      /* Paper section 1b — pushed up by photo overlap */
+      .clay-paper-section-1b {
+        transform: none;
+        margin-top: 0 !important;
+        z-index: 2;
+      }
+      .clay-paper-content { padding-left: 18%; padding-right: 18%; }
+      .clay-paper-section-1b .clay-paper-content { padding-top: 82px; }
+
+      .clay-paper-behind-12 { display: none; }
+
+      /* Photos row 2: overlaps both papers */
+      .clay-photos-row-2 {
+        position: relative;
+        z-index: 5;
+        margin: -36px 12px -36px;
+        gap: 8px;
+      }
+
+      /* Paper section 1c */
+      .clay-paper-section-1c {
+        transform: none;
+        margin-top: 0;
+        z-index: 4;
+      }
+      .clay-paper-section-1c .clay-paper-content { padding-top: 52px; }
+
+      /* Photos row 3: overlaps bottom of paper 1c */
+      .clay-photos-row-3 {
+        position: relative;
+        z-index: 5;
+        margin: -36px 12px 0;
+        gap: 8px;
+        transform: none;
+      }
+
+      .clay-photo-4 { width: calc(100vw - 24px); margin: 20px calc(-18vw + 12px) 20px; }
+      .clay-photo-7 { width: calc(100vw - 24px); margin: 20px calc(-18vw + 12px) 20px; }
+
+      .clay-text-left { flex: none; }
+      .clay-title { font-size: 28px; margin-bottom: 28px; }
+      .clay-paragraph { font-size: 13.5px; text-align: left; }
     }
   </style>
-  <noscript><style>
-    .parallax-stage { height: auto !important; }
-    .parallax-panel { position: relative !important; height: auto !important; overflow: visible !important; padding-top: var(--nav-height); padding-bottom: 40px; }
-    #hero-canvas { display: none !important; }
-    .reveal-frame { position: relative !important; left: auto !important; bottom: auto !important; transform: none !important; width: 100% !important; overflow: visible !important; margin-top: 48px; }
-    .work-grid { overflow-x: auto !important; }
-    .work-card { opacity: 1 !important; flex: 0 0 27.5vw; }
-    .nav-burger { display: none !important; }
-    .nav-links { display: flex !important; }
-  </style></noscript>
 </head>
 <body>
-  <a class="skip-link" href="#main-content">Skip to content</a>
 
-  <!-- NAV -->
-  <nav>
-    <a href="#" class="nav-logo" aria-label="Home" onclick="window.scrollTo({top:0,behavior:'smooth'});return false;">
-      <svg width="102" height="102" viewBox="0 0 102 102" fill="none" xmlns="http://www.w3.org/2000/svg">
-        <path d="M101.272 2.07495C101.251 1.34169 100.664 0.754053 99.9303 0.733252C67.3188 -0.244417 34.6865 -0.244417 2.07495 0.733252C1.34169 0.754053 0.754053 1.34169 0.733252 2.07495C-0.244417 34.6865 -0.244417 67.3188 0.733252 99.9251C0.754053 100.658 1.34169 101.246 2.07495 101.267C34.6865 102.244 67.3136 102.244 99.9251 101.267C100.658 101.246 101.246 100.658 101.267 99.9251C102.244 67.3136 102.244 34.6813 101.267 2.07495H101.272ZM89.1759 52.4925C78.6296 69.2793 64.4742 76.1074 51.0052 76.1074C37.5363 76.1074 23.3757 69.2793 12.8345 52.4925C12.2625 51.5824 12.2625 50.4228 12.8345 49.5179C23.3809 32.7311 37.5363 25.903 51.0052 25.903C64.4742 25.903 78.6348 32.7311 89.1759 49.5179C89.7479 50.428 89.7479 51.5876 89.1759 52.4925Z" fill="#222222"/>
-        <path d="M63.8432 39.2097C63.23 39.8229 62.7379 40.5573 62.4295 41.3651C61.5115 43.752 62.0439 45.2832 63.2666 47.1669L64.2764 48.7201L62.7232 47.7104C60.3254 46.1498 57.2336 46.1498 54.8357 47.7105L53.2824 48.7203L54.2923 47.167C55.8529 44.7692 55.8529 41.6773 54.2924 39.2796L53.2826 37.7263L54.8358 38.7361C56.7195 39.9588 58.2471 40.4949 60.6376 39.5732C61.4491 39.2611 62.1798 38.7727 62.7931 38.1595C63.0281 37.9245 63.0207 37.5352 62.771 37.3223C59.4626 34.4765 55.1113 32.8058 50.3708 32.9711C40.9557 33.3017 33.3069 40.98 33.0057 50.395C32.6714 60.8124 41.1866 69.3277 51.6078 68.9971C61.0228 68.6958 68.701 61.047 69.0316 51.632C69.2006 46.8877 67.5299 42.5364 64.6841 39.228C64.4675 38.9746 64.0819 38.971 63.8469 39.206L63.8432 39.2097Z" fill="#222222"/>
+  <aside class="sidebar">
+    <div class="logo-row">
+      <svg class="logo-icon" width="102" height="102" viewBox="0 0 102 102" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <path d="M101.272 2.07495C101.251 1.34169 100.664 0.754053 99.9303 0.733252C67.3188 -0.244417 34.6865 -0.244417 2.07495 0.733252C1.34169 0.754053 0.754053 1.34169 0.733252 2.07495C-0.244417 34.6865 -0.244417 67.3188 0.733252 99.9251C0.754053 100.658 1.34169 101.246 2.07495 101.267C34.6865 102.244 67.3136 102.244 99.9251 101.267C100.658 101.246 101.246 100.658 101.267 99.9251C102.244 67.3136 102.244 34.6813 101.267 2.07495H101.272ZM89.1759 52.4925C78.6296 69.2793 64.4742 76.1074 51.0052 76.1074C37.5363 76.1074 23.3757 69.2793 12.8345 52.4925C12.2625 51.5824 12.2625 50.4228 12.8345 49.5179C23.3809 32.7311 37.5363 25.903 51.0052 25.903C64.4742 25.903 78.6348 32.7311 89.1759 49.5179C89.7479 50.428 89.7479 51.5876 89.1759 52.4925Z" fill="#F4F1E8"/>
+        <path d="M63.8432 39.2097C63.23 39.8229 62.7379 40.5573 62.4295 41.3651C61.5115 43.752 62.0439 45.2832 63.2666 47.1669L64.2764 48.7201L62.7232 47.7104C60.3254 46.1498 57.2336 46.1498 54.8357 47.7105L53.2824 48.7203L54.2923 47.167C55.8529 44.7692 55.8529 41.6773 54.2924 39.2796L53.2826 37.7263L54.8358 38.7361C56.7195 39.9588 58.2471 40.4949 60.6376 39.5732C61.4491 39.2611 62.1798 38.7727 62.7931 38.1595C63.0281 37.9245 63.0207 37.5352 62.771 37.3223C59.4626 34.4765 55.1113 32.8058 50.3708 32.9711C40.9557 33.3017 33.3069 40.98 33.0057 50.395C32.6714 60.8124 41.1866 69.3277 51.6078 68.9971C61.0228 68.6958 68.701 61.047 69.0316 51.632C69.2006 46.8877 67.5299 42.5364 64.6841 39.228C64.4675 38.9746 64.0819 38.971 63.8469 39.206L63.8432 39.2097Z" fill="#F4F1E8"/>
       </svg>
-    </a>
+      <span class="author-name">
+        <span class="name-primary">Bartłomiej Rybak</span>
+        <span class="name-alt">Bartech.jpg</span>
+      </span>
+    </div>
 
-    <ul class="nav-links">
-      <li><a href="#work"    data-i18n="nav.work">Projects</a></li>
-      <li><a href="#about"   data-i18n="nav.about">About</a></li>
-      <li><a href="#contact" data-i18n="nav.contact">Contact</a></li>
-    </ul>
+    <button class="hamburger" id="hamburger" aria-label="Toggle menu">
+      <span></span>
+      <span></span>
+      <span></span>
+    </button>
 
-    <div class="nav-right">
-      <div class="lang-switch" aria-label="Language switcher">
-        <button class="lang-btn active" data-lang="en" aria-pressed="true">EN</button>
-        <span class="lang-sep">/</span>
-        <button class="lang-btn" data-lang="pl" aria-pressed="false">PL</button>
+    <nav class="nav" id="nav-menu">
+      <div class="nav-item" data-project="port-dhaka">
+        <span class="nav-date" data-i18n="nav-date-jan">Jan 2026</span>
+        <span class="nav-title" data-i18n="nav-port">Port, Dhaka</span>
       </div>
-      <button class="nav-burger" aria-label="Open menu" aria-expanded="false">
-        <span></span><span></span><span></span>
-      </button>
-    </div>
-  </nav>
+      <div class="nav-item" data-project="clay-factory">
+        <span class="nav-date" data-i18n="nav-date-jan">Jan 2026</span>
+        <span class="nav-title" data-i18n="nav-clay">Clay Factory, Dhaka</span>
+      </div>
+      <div class="nav-item" data-project="hong-kong">
+        <span class="nav-date" data-i18n="nav-date-jan">Jan 2026</span>
+        <span class="nav-title" data-i18n="nav-hk">Streets of Hong Kong</span>
+      </div>
+      <div class="nav-item" data-project="wip-1">
+        <span class="nav-date" data-i18n="nav-date-tba">TBA</span>
+        <span class="nav-title" data-i18n="nav-wip">Work in Progress</span>
+      </div>
+      <div class="nav-item" data-project="wip-2">
+        <span class="nav-date" data-i18n="nav-date-tba">TBA</span>
+        <span class="nav-title" data-i18n="nav-wip">Work in Progress</span>
+      </div>
+      <div class="nav-item" data-project="wip-3">
+        <span class="nav-date" data-i18n="nav-date-tba">TBA</span>
+        <span class="nav-title" data-i18n="nav-wip">Work in Progress</span>
+      </div>
+      <div class="nav-item about" data-project="about">
+        <span class="nav-date"></span>
+        <span class="nav-title" data-i18n="nav-about">About Me</span>
+      </div>
+      <div class="nav-item contact" data-project="contact">
+        <span class="nav-date"></span>
+        <span class="nav-title" data-i18n="nav-contact">Contact</span>
+      </div>
+      <div class="nav-lang-switch" data-active="pl">
+        <button class="lang-btn is-active" data-lang="pl">PL</button>
+        <button class="lang-btn" data-lang="en">EN</button>
+      </div>
+    </nav>
+  </aside>
 
-  <!-- MOBILE MENU -->
-  <div class="mobile-menu" id="mobile-menu" aria-hidden="true">
-    <ul class="mobile-nav-links">
-      <li><a href="#work"    data-i18n="nav.work">Projects</a></li>
-      <li><a href="#about"   data-i18n="nav.about">About</a></li>
-      <li><a href="#contact" data-i18n="nav.contact">Contact</a></li>
-    </ul>
-    <div class="lang-switch" aria-label="Language switcher">
-      <button class="lang-btn active" data-lang="en" aria-pressed="true">EN</button>
-      <span class="lang-sep">/</span>
-      <button class="lang-btn" data-lang="pl" aria-pressed="false">PL</button>
-    </div>
-  </div>
-
-  <main id="main-content">
-  <!-- PARALLAX CAROUSEL STAGE -->
-  <div class="parallax-stage" id="work">
-    <div class="parallax-panel" id="parallax-panel">
-
-      <!-- Background text animation -->
-      <canvas id="hero-canvas" role="img" aria-label="B.JPG / PHOTOGRAPHY / DESIGN"></canvas>
-
-      <!-- Growing image frame -->
-      <div class="reveal-frame" id="reveal-frame">
-        <div class="work-grid" id="work-grid">
-
-          <a href="shipyard.html" class="work-card">
-            <div class="work-item"><img src="images/1. Shipyard/15.jpg" alt="Shipyard"></div>
-            <span class="work-item-title" data-i18n="card.shipyard">Shipyard - Documentary Study</span>
-          </a>
-
-          <a href="clayfactory.html" class="work-card">
-            <div class="work-item"><img src="images/2. Clay Factory/1.jpg" alt="Clay Factory"></div>
-            <span class="work-item-title" data-i18n="card.clayfactory">Clay Factory</span>
-          </a>
-
-          <a href="biker.html" class="work-card work-in-progress" aria-disabled="true" tabindex="-1">
-            <div class="work-item"><img src="Biker.jpg" alt="Biker"></div>
-            <span class="work-item-title">work in progress</span>
-          </a>
-
-          <a href="chickenmarket.html" class="work-card work-in-progress" aria-disabled="true" tabindex="-1">
-            <div class="work-item"><img src="ChickenMarket.jpg" alt="Chicken Market"></div>
-            <span class="work-item-title">work in progress</span>
-          </a>
-
+  <main class="content is-landing">
+    <div class="project-page" data-project="clay-factory" hidden>
+      <div class="clay-factory-scene">
+        <img class="clay-paper" src="images/Paper1.png" alt="">
+      </div>
+      <img class="clay-photo-1" src="images/2. Clay Factory/1.jpg" alt="Clay Factory, Dhaka">
+      <div class="clay-photos-row">
+        <img src="images/2. Clay Factory/2.jpg" alt="Clay Factory, Dhaka">
+        <img src="images/2. Clay Factory/3.jpg" alt="Clay Factory, Dhaka">
+      </div>
+      <div class="clay-paper-section clay-paper-section-1b">
+        <img class="clay-paper-bg" src="images/Paper1.png" alt="" aria-hidden="true">
+        <div class="clay-paper-content">
+          <div class="clay-text-block-2">
+            <p class="clay-paragraph" data-i18n="block2-p1">Dotarłem do niej wczesnym porankiem. Teren nie był w żaden sposób ogrodzony i każdy mógł na niego wejść bez żadnej kontroli, jeśli nie liczyć przenikliwych spojrzeń pracowników. Podszedłem do ceglanego muru, przy którym zbierali się ludzie, i zanim sięgnąłem po aparat, upewniłem się, czy nie mają nic przeciwko dokumentowaniu ich pracy. Najbardziej przekonującym z moich argumentów była najprawdopodobniej taka*.</p>
+            <p class="clay-paragraph" data-i18n="block2-p2">Sam proces przeładunku cegieł, choć pracochłonny, wydawał się niezłożony, co wpływało na fakt, że brali w nim udział ludzie o bardzo zróżnicowanym profilu demograficznym. Kobiety przerzucały ceglane bloczki do rąk swoich mężów. Ci układali je na przyczepach zmodyfikowanych rowerów i transportowali do następnego etapu łańcucha produkcyjnego. W tym wszystkim, pomiędzy pracującymi członkami rodzin, krzątały się ich dzieci. Ich skóry, podobnie jak skóry wszystkich osób w okolicy, były pokryte pomarańczowym pyłem. Był wszechobecny — wdzierał się w nozdrza i oczodoły. Na twarzy jednego z pracujących chłopców dostrzegłem, jak kropla potu przedziera się w dół przez warstwę jaskrawego osadu.</p>
+          </div>
+          <img class="clay-photo-4" src="images/2. Clay Factory/4.jpg" alt="Clay Factory, Dhaka">
+          <div class="clay-text-block-3">
+            <p class="clay-paragraph" data-i18n="block3-p1">Jednym z często poruszanych tematów dotyczących Bangladeszu jest kwestia pracujących dzieci. Sam wyzysk klasy robotniczej nie jest tak rażący dla odbiorców z zewnątrz jak fakt, że częścią tej taniej siły roboczej są również osoby nieletnie. Podczas mojej wizyty wielokrotnie byłem świadkiem sytuacji, w których kilkuletnie dzieci asystowały dorosłym najczęściej krążąc wokół nich lub wykonując proste zadania. Tutaj jednak ten problem był bardziej wyeksponowany. Młodzi chłopcy pracowali — lub przynajmniej próbowali — na równi ze swoimi opiekunami, w pocie czoła przenosząc gliniane cegły.</p>
+          </div>
         </div>
       </div>
-
-
-    </div>
-  </div>
-
-  <!-- ABOUT -->
-  <section id="about">
-    <div class="section-inner">
-      <h2 class="about-label" data-i18n="about.heading">About Me</h2>
-      <div class="about-content">
-        <p class="about-body" data-i18n="about.body1">
-          I'm a documentary photographer from Poland, working on visual stories about cultures, traditions, and professions disappearing under economic and industrial change. I have traveled to many places around the world, documenting the lives of local people and their environments. I pair photography with written reportage, so each story carries the context behind the images.
-        </p>
-        <p class="about-body" data-i18n="about.body2">
-          I hold a Master's Degree in Graphic Design from the Academy of Fine Arts in Katowice. I worked in the field as a design advisor, building data-driven dashboards for major brands including Pfizer, Lamborghini, and Gucci. This background shaped how I see and portray things, as well as how I understand people's needs and help solve their problems. My move toward documenting reality came from realizing that making an impact matters more than making money.
-        </p>
-        <p class="about-body" data-i18n="about.body3">
-          I'm available for editorial assignments, NGO field documentation, and collaborations with organizations working on issues around the world. Get in touch with me below.
-        </p>
-        <p class="about-body" data-lang-block="pl" style="display:none">Realizuję fotoreportaże, projekty dokumentalne oraz sesje dla firm i organizacji pozarządowych, jednocześnie chętnie angażując się w wolontariat i działania charytatywne. W celu nawiązania współpracy, skontaktuj się ze mną.</p>
+      <div class="clay-paper-behind-12" aria-hidden="true">
+        <div class="clay-paper-behind-12-fill">
+          <div class="cbp12-content">
+            <svg class="cbp12-logo" viewBox="0 0 102 102" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <path d="M101.272 2.07495C101.251 1.34169 100.664 0.754053 99.9303 0.733252C67.3188 -0.244417 34.6865 -0.244417 2.07495 0.733252C1.34169 0.754053 0.754053 1.34169 0.733252 2.07495C-0.244417 34.6865 -0.244417 67.3188 0.733252 99.9251C0.754053 100.658 1.34169 101.246 2.07495 101.267C34.6865 102.244 67.3136 102.244 99.9251 101.267C100.658 101.246 101.246 100.658 101.267 99.9251C102.244 67.3136 102.244 34.6813 101.267 2.07495H101.272ZM89.1759 52.4925C78.6296 69.2793 64.4742 76.1074 51.0052 76.1074C37.5363 76.1074 23.3757 69.2793 12.8345 52.4925C12.2625 51.5824 12.2625 50.4228 12.8345 49.5179C23.3809 32.7311 37.5363 25.903 51.0052 25.903C64.4742 25.903 78.6348 32.7311 89.1759 49.5179C89.7479 50.428 89.7479 51.5876 89.1759 52.4925Z" fill="#2C2C2C"/>
+              <path d="M63.8432 39.2097C63.23 39.8229 62.7379 40.5573 62.4295 41.3651C61.5115 43.752 62.0439 45.2832 63.2666 47.1669L64.2764 48.7201L62.7232 47.7104C60.3254 46.1498 57.2336 46.1498 54.8357 47.7105L53.2824 48.7203L54.2923 47.167C55.8529 44.7692 55.8529 41.6773 54.2924 39.2796L53.2826 37.7263L54.8358 38.7361C56.7195 39.9588 58.2471 40.4949 60.6376 39.5732C61.4491 39.2611 62.1798 38.7727 62.7931 38.1595C63.0281 37.9245 63.0207 37.5352 62.771 37.3223C59.4626 34.4765 55.1113 32.8058 50.3708 32.9711C40.9557 33.3017 33.3069 40.98 33.0057 50.395C32.6714 60.8124 41.1866 69.3277 51.6078 68.9971C61.0228 68.6958 68.701 61.047 69.0316 51.632C69.2006 46.8877 67.5299 42.5364 64.6841 39.228C64.4675 38.9746 64.0819 38.971 63.8469 39.206L63.8432 39.2097Z" fill="#2C2C2C"/>
+            </svg>
+            <div class="cbp12-title">Clay Factory</div>
+            <div class="cbp12-meta">
+              <div>01. 2026</div>
+              <div>Dhaka</div>
+              <div>Bangladesh</div>
+            </div>
+            <div class="cbp12-author">Bartłomiej</div>
+          </div>
+        </div>
       </div>
-    </div>
-    <div class="about-profile">
-      <img src="ProfilePhoto.png" alt="Bartek R.">
-    </div>
-  </section>
-
-  <!-- CONTACT -->
-  <section id="contact">
-    <div class="section-inner">
-      <h2 class="contact-label" data-i18n="nav.contact">Contact</h2>
-      <div class="contact-details">
-        <div class="contact-table">
-          <span class="contact-row">Email</span>
-          <a href="mailto:bartech.jpg@gmail.com" class="contact-row contact-value">bartech.jpg@gmail.com</a>
-          <span class="contact-row">Phone/WhatsApp</span>
-          <span class="contact-row contact-value">(+48) 530 741 809</span>
-          <span class="contact-row">Instagram</span>
-          <a href="https://instagram.com/bartech.jpg" target="_blank" class="contact-row contact-value" style="text-decoration:underline">@Bartech.jpg</a>
-          <span class="contact-row">Substack</span>
-          <a href="https://substack.com/@bartechjpg" target="_blank" class="contact-row contact-value" style="text-decoration:underline">https://substack.com/@bartechjpg</a>
+      <div class="clay-photos-row-2">
+        <img src="images/2. Clay Factory/5.jpg" alt="Clay Factory, Dhaka">
+        <img src="images/2. Clay Factory/6.jpg" alt="Clay Factory, Dhaka">
+      </div>
+      <div class="clay-paper-section clay-paper-section-1c">
+        <img class="clay-paper-bg" src="images/Paper1.png" alt="" aria-hidden="true">
+        <div class="clay-paper-content">
+          <div class="clay-text-block-4">
+            <p class="clay-paragraph" data-i18n="block4-p1">W dalszej części terenu produkcyjnego można było dostrzec rozciągające się po horyzont rzędy cegieł czekających na wypalenie w jednym z wielu tutejszych pieców. Każdy z nich wyrastał w górę wysokim na kilkanaście metrów kominem, sączącym gęsty dym. Każdy z nich mógł zostać rozgrzany do około 900 stopni Celsjusza i zamienić plastyczny surowiec w twardy, gotowy produkt. Przeszedłem kilkaset metrów przez ceglany labirynt i dotarłem na obrzeża — do niskich chat, z których dobiegał głośny, mechaniczny dźwięk.</p>
+          </div>
+          <img class="clay-photo-7" src="images/2. Clay Factory/7.jpg" alt="Clay Factory, Dhaka">
+          <div class="clay-text-block-5">
+            <p class="clay-paragraph" data-i18n="block5-p1">Podwórze pokryte było stosami białych worków wypełnionych nieznaną mi zawartością, które dla dzieci tworzyły prowizoryczny plac zabaw. U progu jednej z chat stał mężczyzna z twarzą okrytą chustą. Z bliska jego spojrzenie było przeszywające. Miał piękne lazurowo-szare oczy, pokryte popękanymi od zanieczyszczeń naczynkami krwionośnymi.</p>
+            <p class="clay-paragraph" data-i18n="block5-p2">Obsługiwał maszynę będącą źródłem dręczącego hałasu. Do dużego otworu na górze urządzenia upychał gołymi rękoma plastikowe butelki, foliowe reklamówki i wszelkiego rodzaju opakowania, które po chwili zamieniały się w drobne, kolorowe wióry. Wióry identyczne z tymi, które wydobywały się z worków ugniatanych stopami bawiących się dzieci. Spytałem jednego z moich lokalnych towarzyszy, do czego tutejsi ludzie wykorzystują drobinki zmielonego plastiku.</p>
+            <p class="clay-paragraph" data-i18n="block5-p3">„Dzięki niemu pracują te piece" — odrzekł.</p>
+          </div>
+        </div>
+      </div>
+      <div class="clay-photos-row-3">
+        <img src="images/2. Clay Factory/8.jpg?v=2" alt="Clay Factory, Dhaka">
+        <img src="images/2. Clay Factory/9.jpg" alt="Clay Factory, Dhaka">
+      </div>
+      <div class="clay-text-block">
+        <div class="clay-text-left">
+          <div class="clay-title" data-i18n="title">Cegielnia</div>
+          <div class="clay-meta">
+            <div class="clay-meta-value" data-i18n="meta-type-value">Fotoreportaż</div>
+          </div>
+          <div class="clay-meta">
+            <div class="clay-meta-value">01. 01.2026</div>
+          </div>
+          <div class="clay-meta">
+            <div class="clay-meta-value" data-i18n="meta-loc-value">Bangladesz, Dhaka</div>
+          </div>
+        </div>
+        <div class="clay-text-right">
+          <p class="clay-paragraph" data-i18n="intro-p1">W młodości często odwiedzałem stare, opuszczone budynki. Wychowując się w regionie mającym bogatą, industrialną historię, mogłem przebierać w potencjalnych lokacjach do odwiedzenia — od dawnych szpitali po upadłe kopalnie. Spośród wszystkich miejsc najbardziej zapadła mi w pamięć odwiedzona w 2013 roku opuszczona cegielnia — majestatyczny kompleks ogromnych silosów z długimi korytarzami i labiryntem podziemnych przejść. Nie potrafię powiedzieć, co w tamtym czasie przyciągało mnie do tego typu miejsc, ale wiem, że nigdy nie wyzbyłem się tej fascynacji.</p>
+          <p class="clay-paragraph" data-i18n="intro-p2">13 lat później, w styczniu 2026 roku, ponownie miałem okazję odwiedzić cegielnię. Tym razem inną, oddaloną w linii prostej o około 6700 km od poprzedniej i w odróżnieniu od tamtej, nadal aktywną. Znajdowała się ona na obrzeżach Dhaki w Bangladeszu i była jedną z wielu działających w tej okolicy. Dużo mniejsza w skali, bo oprócz kilku wysokich kominów i rzędów cegieł rozstawionych na jej terenie mogłaby pozostać niezauważona.</p>
         </div>
       </div>
     </div>
-  </section>
 
+    <div class="project-page" data-project="port-dhaka" hidden>
+      <div class="port-scene">
+        <img class="clay-paper" src="images/Paper1.png" alt="">
+      </div>
+      <div class="port-scene port-paper-2">
+        <img class="clay-paper" src="images/Paper1.png" alt="">
+        <div class="port-paper-inner">
+          <div class="port-text-block">
+            <div class="clay-text-left">
+              <div class="clay-title" data-i18n="port-title">Port</div>
+              <div class="clay-meta">
+                <div class="clay-meta-value" data-i18n="port-meta-type">Fotoreportaż</div>
+              </div>
+              <div class="clay-meta">
+                <div class="clay-meta-value" data-i18n="port-meta-date">Sty 2026</div>
+              </div>
+              <div class="clay-meta">
+                <div class="clay-meta-value" data-i18n="port-meta-loc">Bangladesz, Dhaka</div>
+              </div>
+            </div>
+            <div class="clay-text-right">
+              <p class="clay-paragraph" data-i18n="port-intro-p1">Słońce dopiero wstało – wywnioskowałem to patrząc na zegarek, ponieważ niebo było przysłonięte gęstą zawiesiną, której zapach początkowo drażnił płuca, lecz z czasem stał się obojętny. Ulica u wybrzeży rzeki Burigangi była pełna aut, straganów lokalnych sprzedawców i ludzi poruszających się w dynamicznym rytmie w każdym możliwym kierunku.</p>
+              <p class="clay-paragraph" data-i18n="port-intro-p2">Opuściłem vana zaparkowanego pośrodku zgiełku i przecisnąłem się przez tłum w górę drogi, stopniowo wchodząc w węższe i spokojniejsze uliczki, w których bez pomocy lokalnego przyjaciela zapewne dawno bym się zgubił. Niloy jest fotografem urodzonym w Bangladeszu; pytany o zawód, dumnie odpowiada, że zajmuje się wszystkim, czego mogę od niego potrzebować. Dziś akurat pełni rolę przewodnika i zabiera mnie w miejsce bez adresu i ujednoliconej nazwy.</p>
+            </div>
+          </div>
+          <div class="port-photos-row">
+            <img src="images/1. Port/2.jpg" alt="">
+            <img src="images/1. Port/3.jpg" alt="">
+          </div>
+          <div class="port-body-text">
+            <p class="clay-paragraph" data-i18n="port-body-p1">Po pokonaniu krótkiego, ceglanego labiryntu dotarliśmy do wybrzeża. Moim oczom ukazał się brzeg rzeki w całości pokryty ogromnymi, niszczejącymi statkami osadzonymi bezpośrednio na piaszczystej glebie. Ich wielkie kadłuby – w latach świetności pokryte lakierami jaskrawych kolorów – zdominowała rdza i odpadające płaty farby. Niektóre z jednostek pozbawiono kluczowych elementów już jakiś czas temu, podczas gdy reszta nadal czekała w kolejce do rozbiórki.</p>
+          </div>
+          <img class="port-photo-4" src="images/1. Port/4.jpg" alt="">
+        </div>
+      </div>
+      <div class="port-scene port-paper-3">
+        <img class="clay-paper" src="images/Paper1.png" alt="">
+        <div class="port-paper-3-inner">
+          <div class="port-paper-3-text">
+            <p class="clay-paragraph" data-i18n="port-body-p2">Podszedłem bliżej nabrzeża, bliżej ludzi tworzących to nietypowe, aczkolwiek fascynujące dla mnie miejsce. Widząc grupkę mężczyzn popijających herbatę na tle metalowych gigantów, sięgnąłem po aparat. W tym samym momencie zostałem osaczony przez gromadkę dzieci, które pojawiły się jakby znikąd. Energicznie machały do mnie, wyciągając ręce z widoczną ekscytacją na twarzach. Każdemu z nich dałem mały podarunek przywieziony z Polski, zgodnie z zaleceniami Niloya, i wraz z grupką nowych kompanów przemieściłem się wzdłuż wybrzeża. Pośród szkieletów statków grupy robotników pracowały przy dźwięku pił i spawarek; duże, podniszczone budynki mieszkalne z warsztatami zajmującymi pierwsze piętra górowały nad okolicą tętniącą życiem. Fotografując ten rejon, spotkałem się z mieszkańcami, którzy na mój widok przerywali pracę i prosili mnie o zdjęcie. To, co urzekło mnie w Bangladeszu w trakcie mojego krótkiego pobytu, to fakt, że tutejsi ludzie wydawali mi się być napędzani ciekawością. Zazwyczaj nie chowali twarzy w dłoniach na widok obiektywu, a często nawet eksponowali w jego stronę szerokie uśmiechy. Jeden z chłopaków przemierzających uliczki pełne warsztatów zaczepił mnie, pytając, skąd jestem. Po krótkiej dyskusji składającej się przede wszystkim z domysłów wydobyłem od niego informację, że mieszka w jednym z budynków przed nami. Mówiąc to, emanował dumą, mimo że blok wyglądał na częściowo opuszczony, a jego lata świetności – jeśli takowe kiedykolwiek miał – minęły dawno temu. Chwalił sobie fakt, że całe jego życie toczy się dookoła tego właśnie miejsca. Prawdopodobnie z powodu zbyt dużych różnic kulturowych nie byłem w stanie zrozumieć jego entuzjazmu, ale na pewno mu go zazdrościłem.</p>
+          </div>
+          <img class="port-photo-6" src="images/1. Port/6.jpg" alt="">
+          <img class="port-photo-5" src="images/1. Port/5.jpg" alt="">
+        </div>
+      </div>
+      <div class="port-scene port-paper-4">
+        <img class="clay-paper" src="images/Paper1.png" alt="">
+        <div class="port-paper-4-inner">
+          <div class="port-paper-4-text">
+            <p class="clay-paragraph" data-i18n="port-body-p3">Lokale na dolnych piętrach budynków oferowały różnorakie usługi – od sprzedaży produktów spożywczych, w które zaopatrywali się tutejsi pracownicy, po małe warsztaty wytwarzające narzędzia z przetworzonego metalu. Zza jednej z blaszanych bram dobiegał intensywny hałas przypominający pracę silnika samolotu. Zbliżając się do niego, czułem, że wokół robi się cieplej, a mój poliestrowy t-shirt coraz bardziej przykleja się do ciała. Wszedłem do środka, przechodząc pod metalową kurtyną. W pomieszczeniu o powierzchni zaledwie kilku metrów kwadratowych dwaj masywni mężczyźni smagali podłogę pracowni rozżarzonym ogniem palnika podpiętego do butli gazowej leżącej pod ścianą. Wyjaśniono mi, że miejsce to służy do tworzenia odlewów, które następnie zostaną wypełnione roztopionym metalem pozyskanym z rozbiórki statków. W tym konkretnym przypadku formy przygotowywano do tworzenia śrub napędowych o średnicy nie większej niż dwa metry. Produkt końcowy zapewne zostanie wykorzystany przy budowie nowej jednostki i w ten sposób cykl życia materiału zatoczy koło.</p>
+          </div>
+          <div class="port-photos-row-3">
+            <img src="images/1. Port/7.jpg" alt="">
+            <img src="images/1. Port/8.jpg" alt="">
+            <img src="images/1. Port/10.jpg" alt="">
+          </div>
+          <div class="port-paper-4-body">
+            <p class="clay-paragraph" data-i18n="port-body-p4">Chciałem się dokładniej przyjrzeć samemu procesowi rozbiórki maszyn, z których pozyskiwano metal. Bliżej brzegu, pomiędzy kadłubami osadzonych statków, praca nie ustawała. Osoba kucająca na prowizorycznym rusztowaniu stworzonym z kołyszącej się deski podwieszonej na grubym sznurze przy użyciu piły tarczowej wycinała duży płat metalu; inny mężczyzna gołymi rękami mieszał w zardzewiałej beczce czarną substancję przypominającą olej silnikowy. Całe otoczenie wrzało, odgłos narzędzi mieszał się z rytmicznymi krzykami motywującymi ludzi do wpychania ciężkich elementów pod górę nabrzeża. W tym chaosie zauważyłem jednego młodego chłopaka, który przemierzał okolicę odziany w długi, pomarańczowy szal. Był ponadprzeciętnie wysoki i sprawiał wrażenie, jakby nie należał do tego miejsca – nie brał udziału w żadnej czynności, a jedynie obserwował wszystko uważnie z boku. Spytany o to, jaką pełni tutaj rolę, nie odpowiedział, a jedynie subtelnie się uśmiechnął. Byłem ciekaw jego historii i tego, dlaczego nie jest w stanie się z nami komunikować inaczej niż dzięki gestom, nawet gdy zostaje zagadnięty w swoim ojczystym języku. Jego widok – gdy stał dumnie na tle iskier strzelających z rudych płatów metalu – jest tym, co najbardziej utkwiło w mojej pamięci. Nigdy nie poznałem jego historii, nawet gdy po czasie pytałem o nią tutejszych ludzi.</p>
+          </div>
+          <img class="port-photo-15" src="images/1. Port/15.jpg" alt="">
+        </div>
+      </div>
+      <div class="port-scene port-paper-5">
+        <img class="clay-paper" src="images/Paper1.png" alt="">
+        <div class="port-paper-5-inner">
+          <div class="port-paper-5-text">
+            <p class="clay-paragraph" data-i18n="port-body-p5">W losowych miejscach rozsianych na terenie placówki znajdowałem coraz więcej dziur wydrążonych w ziemi, służących za formy odlewów. Jedna z alei miała ich znacznie więcej – tutaj też gęsty dym utrzymywał się nisko przy ziemi pomiędzy wąskimi ścianami budynków. Nawet niektórzy z miejscowych przysłaniali swoje drogi oddechowe grubymi gamchami – bawełnianymi chustami noszonymi na co dzień na szyi. Zauważyłem, że wokół jednej z dziur zaczynają gromadzić się mężczyźni; Niloy zasugerował, żebym podszedł bliżej tłumu, bo zaraz rozpocznie się jeden z najbardziej wymagających procesów w okolicy. Pośrodku placu stał starszy mężczyzna z długą, siwą brodą i wydawał polecenia otaczającym go pomocnikom. Jeden z nich przy użyciu długiego pręta uchylił wieko pobliskiej dziury. Jaskrawy, pomarańczowy blask rozświetlił jej ściany, a w górę uniósł się gęsty dym, który powoli zmieniał barwę z ciemnoszarej na przytłumioną żółć. Pracownicy stopniowo wrzucali do otworu składowane wokół odpady, za każdym razem uwalniając bryzgi rozżarzonego, płynnego metalu spadające w pobliżu ich bosych stóp. Po kilku minutach, gdy dym zaczął przygasać, a cały surowiec zmienił swój stan skupienia, przenieśli go do następnego pomieszczenia, gdzie czekało go nowe życie.</p>
+          <div class="port-photos-row-p5">
+            <img src="images/1. Port/14.jpg" alt="">
+            <img src="images/1. Port/17.jpg" alt="">
+          </div>
+          </div>
+        </div>
+      </div>
+      <div class="port-scene port-paper-6">
+        <img class="clay-paper" src="images/Paper1.png" alt="">
+        <div class="port-paper-6-inner">
+          <div class="port-paper-6-text">
+            <p class="clay-paragraph" data-i18n="port-body-p6">Pośród wielu rażących sytuacji, do których zdążyłem się przyzwyczaić, niektóre wciąż były dla mnie szokujące. Nie mogłem wyjść z podziwu, jak miejscowi posługują się niebezpiecznymi narzędziami, bez żadnych zabezpieczeń. Używanie butli gazowej jako stopnia, żeby dosięgnąć piłą tarczową wyższego poziomu? Trzymanie się gołą dłonią ostrej krawędzi zardzewiałego metalu? Wspomniana wcześniej huśtawka z deski służąca za rusztowanie? Na każdym kroku podobne sytuacje, które musiały być codziennością i prawdopodobnie doprowadzały do wielu wypadków – których statystyk oczywiście nikt nie prowadził. Widząc to wszystko, nietrudno było sobie odpowiedzieć na pytanie, dlaczego akurat w to miejsce trafiają wszystkie statki kończące swój żywot. Dlaczego znaczna część światowej floty kończy swój kurs w Bangladeszu, Indiach czy Pakistanie?</p>
+            <img class="port-photo-9" src="images/1. Port/9.jpg" alt="">
+            <div class="port-paper-6-body">
+              <p class="clay-paragraph" data-i18n="port-body-p7">Średni żywot jednostek pływających to zwykle 25–30 lat. Po tym czasie większość z nich staje się zbyt droga w utrzymaniu. Gdy statek przestaje przynosić zyski, zostaje wysłany do rozbiórki, lecz zanim to się stanie, jest sprzedawany pośrednikom, którzy najczęściej zmieniają jego oflagowanie oraz nazwę – w ten sposób duże firmy mogą się zdystansować od odpowiedzialności i zmartwień. Subkontynent indyjski jest idealnym miejscem do tego typu operacji ze względu na koszty. Wynagrodzenia plasują się tutaj pośród jednych z najniższych na świecie, cała praca odbywa się przy użyciu prostych i tanich narzędzi i nie wymaga niemal żadnej infrastruktury. Podobne przedsięwzięcia w Europie czy Ameryce Północnej są przeprowadzane w kontrolowanych środowiskach, z zachowaniem norm bezpieczeństwa i poszanowaniem pracownika, a potencjalnie szkodliwe dla środowiska substancje muszą być utylizowane. To wszystko generuje dodatkowe koszty. Międzynarodowe umowy, takie jak Konwencja Bazylejska, ograniczają transgraniczne przemieszczanie niebezpiecznych odpadów, jednak dzięki istnieniu tak zwanej szarej strefy firmy są w stanie sprzedawać swoje jednostki na chwilę przed tym, nim zostaną one uznane za odpad – omijając w ten sposób restrykcje. Zanim tony zniszczonego metalu dopłyną do kraju, w którym mają zostać rozmontowane, ich oryginalny właściciel już dawno zapomina o ich istnieniu, a poczucie odpowiedzialności – jeśli takowe kiedykolwiek istniało – znika.</p>
+            </div>
+            <div class="port-photos-row-p6">
+              <img src="images/1. Port/11.jpg" alt="">
+              <img src="images/1. Port/16.jpg" alt="">
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="port-cover-wrap">
+        <img class="port-cover" src="images/1. Port/Port Cover.png" alt="Port, Dhaka">
+        <img class="port-photo-1" src="images/1. Port/1.jpg" alt="">
+      </div>
+    </div>
   </main>
 
-  <!-- FOOTER -->
-  <footer>
-    <span class="footer-text" data-i18n="footer.rights">Bartech.jpg | est. 2020</span>
-    <span class="footer-text" data-i18n="footer.tagline">Documentary Photography &amp; Art Direction</span>
-  </footer>
+  <svg style="position:absolute;width:0;height:0;overflow:hidden" aria-hidden="true">
+    <defs>
+      <filter id="marker-roughen" x="-10%" y="-30%" width="120%" height="160%">
+        <feTurbulence type="fractalNoise" baseFrequency="0.055 0.035" numOctaves="4" seed="3" result="noise"/>
+        <feDisplacementMap in="SourceGraphic" in2="noise" scale="3" xChannelSelector="R" yChannelSelector="G"/>
+      </filter>
+    </defs>
+  </svg>
 
-  <canvas id="grain-canvas" aria-hidden="true"></canvas>
+  <div class="lang-switch" aria-label="Language selector" data-active="pl">
+    <button class="lang-btn is-active" data-lang="pl">PL</button>
+    <button class="lang-btn" data-lang="en">EN</button>
+  </div>
+
+  <div id="clay-lb" class="clay-lb" aria-hidden="true" role="dialog" aria-label="Photo viewer">
+    <div class="clay-lb-backdrop"></div>
+    <button class="clay-lb-close" aria-label="Close">&#x2715;</button>
+    <button class="clay-lb-prev" aria-label="Previous photo">
+      <svg width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <polyline points="10,2 5,8 10,14" stroke="#1B1B1B" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+    </button>
+    <div class="clay-lb-img-wrap">
+      <img class="clay-lb-img" src="" alt="">
+    </div>
+    <button class="clay-lb-next" aria-label="Next photo">
+      <svg width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <polyline points="6,2 11,8 6,14" stroke="#1B1B1B" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+    </button>
+    <div class="clay-lb-counter"></div>
+  </div>
 
   <script>
-    // ── Language switcher / i18n ──────────────────────────────────────────────
+    // Preload the real marker recording once
+    const _audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+    let _markerBuf = null;
+
+    fetch('sounds/marker_stroke.mp3')
+      .then(r => r.arrayBuffer())
+      .then(ab => _audioCtx.decodeAudioData(ab))
+      .then(buf => { _markerBuf = buf; })
+      .catch(() => {});
+
+    function playMarkerSound() {
+      try {
+        if (_audioCtx.state === 'suspended') _audioCtx.resume();
+        const now = _audioCtx.currentTime;
+
+        if (_markerBuf) {
+          // Play the real recording: start at 0.21s (onset), trim to 0.38s of the stroke
+          const src = _audioCtx.createBufferSource();
+          src.buffer = _markerBuf;
+
+          const gain = _audioCtx.createGain();
+          const dur = 0.38;
+          gain.gain.setValueAtTime(0, now);
+          gain.gain.linearRampToValueAtTime(0.9, now + 0.01);   // 10ms fade-in
+          gain.gain.setValueAtTime(0.9, now + dur - 0.06);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + dur); // fade-out
+
+          src.connect(gain);
+          gain.connect(_audioCtx.destination);
+          src.start(now, 0.21, dur + 0.06); // offset into file, duration
+        }
+      } catch (e) {}
+    }
+
+    const contentEl = document.querySelector('.content');
+
+    function hideAllProjects() {
+      document.querySelectorAll('.project-page').forEach(p => { p.hidden = true; });
+    }
+
+    function goToLanding() {
+      document.querySelectorAll('.nav-item').forEach(i => i.classList.remove('active'));
+      hideAllProjects();
+      contentEl.classList.add('is-landing');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+      document.getElementById('hamburger')?.classList.remove('open');
+      document.getElementById('nav-menu')?.classList.remove('open');
+    }
+
+    document.querySelector('.logo-row').addEventListener('click', goToLanding);
+
+    document.querySelectorAll('.nav-item').forEach(item => {
+      item.addEventListener('click', () => {
+        document.querySelectorAll('.nav-item').forEach(i => i.classList.remove('active'));
+        playMarkerSound();
+        void item.offsetWidth;
+        item.classList.add('active');
+        hideAllProjects();
+        contentEl.classList.remove('is-landing');
+        const page = document.querySelector(`.project-page[data-project="${item.dataset.project}"]`);
+        if (page) page.hidden = false;
+        if (item.dataset.project === 'clay-factory') positionClayText2();
+        if (item.dataset.project === 'port-dhaka') setTimeout(() => { positionPortText3(); setTimeout(positionPortText4, 50); setTimeout(positionPortText5, 150); setTimeout(setPortPaper6Height, 300); }, 150);
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+        document.getElementById('hamburger')?.classList.remove('open');
+        document.getElementById('nav-menu')?.classList.remove('open');
+      });
+    });
+
+    function positionClayText2() {
+      const photo1      = document.querySelector('.clay-photo-1');
+      const introBlock  = document.querySelector('.clay-text-block');
+      const photosRow   = document.querySelector('.clay-photos-row');
+      const section1b   = document.querySelector('.clay-paper-section-1b');
+      const projectPage = document.querySelector('.project-page[data-project="clay-factory"]');
+      if (!photo1 || !photosRow || !projectPage) return;
+
+      const pendingImgs = Array.from(projectPage.querySelectorAll('img'))
+        .filter(img => !img.complete || !img.naturalHeight);
+      if (pendingImgs.length) {
+        Promise.all(pendingImgs.map(img =>
+          (img.decode ? img.decode() : new Promise(r => {
+            img.addEventListener('load', r, { once: true });
+            img.addEventListener('error', r, { once: true });
+          })).catch(() => {})
+        )).then(() => requestAnimationFrame(positionClayText2));
+        return;
+      }
+
+      if (introBlock) {
+        introBlock.style.top = (photo1.offsetTop + photo1.offsetHeight + 60) + 'px';
+      }
+
+      requestAnimationFrame(() => {
+        const introBottom = introBlock
+          ? introBlock.offsetTop + introBlock.offsetHeight
+          : photo1.offsetTop + photo1.offsetHeight + 60;
+        photosRow.style.top = (introBottom + 110) + 'px';
+
+        requestAnimationFrame(() => {
+          if (section1b) {
+            const sceneEl     = projectPage.querySelector('.clay-factory-scene');
+            const sceneBottom = sceneEl ? sceneEl.offsetTop + sceneEl.offsetHeight : 0;
+            const rowBottom   = photosRow.offsetTop + photosRow.offsetHeight;
+            const content1b   = section1b.querySelector('.clay-paper-content');
+            const padTop      = content1b ? parseFloat(getComputedStyle(content1b).paddingTop) : 40;
+            const safeOverlap = Math.min(padTop * 0.75, 80);
+            const byRow  = rowBottom - safeOverlap;
+            const byGap  = sceneBottom + 24; // always at least 24px below the intro paper
+            section1b.style.marginTop = (Math.max(byRow, byGap) - sceneBottom) + 'px';
+          }
+
+          // Ensure section-1b and section-1c never overlap on desktop
+          const section1c = projectPage.querySelector('.clay-paper-section-1c');
+          if (section1b && section1c) {
+            section1c.style.marginTop = '';
+            requestAnimationFrame(() => {
+              if (window.innerWidth > 768) {
+                const b1b = section1b.offsetTop + section1b.offsetHeight;
+                const t1c = section1c.offsetTop;
+                const gap = t1c - b1b;
+                const minGap = 20;
+                if (gap < minGap) {
+                  const base = parseFloat(getComputedStyle(section1c).marginTop) || -220;
+                  section1c.style.marginTop = (base + minGap - gap) + 'px';
+                }
+              }
+            });
+          }
+        });
+      });
+    }
+    function positionPortText3() {
+      if (window.innerWidth <= 768) return;
+      const photo4 = document.querySelector('.port-photo-4');
+      const paper3 = document.querySelector('.port-scene.port-paper-3');
+      const text3  = document.querySelector('.port-paper-3-inner');
+      if (!photo4 || !paper3 || !text3) return;
+
+      const pendingImgs = [photo4, paper3.querySelector('.clay-paper')].filter(img => img && (!img.complete || !img.naturalHeight));
+      if (pendingImgs.length) {
+        Promise.all(pendingImgs.map(img =>
+          (img.decode ? img.decode() : new Promise(r => {
+            img.addEventListener('load', r, { once: true });
+            img.addEventListener('error', r, { once: true });
+          })).catch(() => {})
+        )).then(() => requestAnimationFrame(positionPortText3));
+        return;
+      }
+
+      requestAnimationFrame(() => {
+        const ph4Bottom = photo4.getBoundingClientRect().bottom + window.scrollY;
+        const p3Top     = paper3.getBoundingClientRect().top + window.scrollY;
+        text3.style.top = (ph4Bottom - p3Top + 28) + 'px';
+      });
+    }
+
+    function positionPortText4() {
+      if (window.innerWidth <= 768) return;
+      const photo5 = document.querySelector('.port-photo-5');
+      const paper4 = document.querySelector('.port-scene.port-paper-4');
+      const text4  = document.querySelector('.port-paper-4-inner');
+      if (!photo5 || !paper4 || !text4) return;
+
+      const pendingImgs = [photo5, paper4.querySelector('.clay-paper')].filter(img => img && (!img.complete || !img.naturalHeight));
+      if (pendingImgs.length) {
+        Promise.all(pendingImgs.map(img =>
+          (img.decode ? img.decode() : new Promise(r => {
+            img.addEventListener('load', r, { once: true });
+            img.addEventListener('error', r, { once: true });
+          })).catch(() => {})
+        )).then(() => requestAnimationFrame(positionPortText4));
+        return;
+      }
+
+      requestAnimationFrame(() => {
+        const ph5Bottom = photo5.getBoundingClientRect().bottom + window.scrollY;
+        const p4Top     = paper4.getBoundingClientRect().top + window.scrollY;
+        text4.style.top = (ph5Bottom - p4Top + 28) + 'px';
+        setPortPaper4Height();
+      });
+    }
+
+    function setPortPaper4Height() {
+      if (window.innerWidth <= 768) return;
+      const paper4    = document.querySelector('.port-scene.port-paper-4');
+      const bodyText  = document.querySelector('.port-paper-4-body');
+      const clayPaper = paper4 ? paper4.querySelector('.clay-paper') : null;
+      if (!paper4 || !bodyText || !clayPaper) return;
+
+      const rowImgs = Array.from(paper4.querySelectorAll('.port-photos-row-3 img'));
+      const pending = rowImgs.filter(img => !img.complete || !img.naturalHeight);
+      if (pending.length) {
+        Promise.all(pending.map(img =>
+          (img.decode ? img.decode() : new Promise(r => {
+            img.addEventListener('load', r, { once: true });
+            img.addEventListener('error', r, { once: true });
+          })).catch(() => {})
+        )).then(() => requestAnimationFrame(setPortPaper4Height));
+        return;
+      }
+
+      requestAnimationFrame(() => {
+        const btBottom = bodyText.getBoundingClientRect().bottom + window.scrollY;
+        const p4Top    = paper4.getBoundingClientRect().top + window.scrollY;
+        clayPaper.style.height = Math.ceil((btBottom - p4Top + 28) * 1.03) + 'px';
+      });
+    }
+
+    function positionPortText5() {
+      if (window.innerWidth <= 768) return;
+      const photo15 = document.querySelector('.port-photo-15');
+      const paper5  = document.querySelector('.port-scene.port-paper-5');
+      const text5   = document.querySelector('.port-paper-5-inner');
+      if (!photo15 || !paper5 || !text5) return;
+
+      const pendingImgs = [photo15, paper5.querySelector('.clay-paper')].filter(img => img && (!img.complete || !img.naturalHeight));
+      if (pendingImgs.length) {
+        Promise.all(pendingImgs.map(img =>
+          (img.decode ? img.decode() : new Promise(r => {
+            img.addEventListener('load', r, { once: true });
+            img.addEventListener('error', r, { once: true });
+          })).catch(() => {})
+        )).then(() => requestAnimationFrame(positionPortText5));
+        return;
+      }
+
+      requestAnimationFrame(() => {
+        const ph15Bottom = photo15.getBoundingClientRect().bottom + window.scrollY;
+        const p5Top      = paper5.getBoundingClientRect().top + window.scrollY;
+        text5.style.top  = (ph15Bottom - p5Top + 28) + 'px';
+        setPortPaper5Height();
+      });
+    }
+
+    function setPortPaper5Height() {
+      if (window.innerWidth <= 768) return;
+      const paper5    = document.querySelector('.port-scene.port-paper-5');
+      const text5     = document.querySelector('.port-paper-5-text');
+      const clayPaper = paper5 ? paper5.querySelector('.clay-paper') : null;
+      if (!paper5 || !text5 || !clayPaper) return;
+
+      const p5inner = document.querySelector('.port-paper-5-inner');
+      if (!p5inner || !p5inner.style.top) {
+        setTimeout(setPortPaper5Height, 100);
+        return;
+      }
+
+      const rowImgs14 = Array.from(paper5.querySelectorAll('.port-photos-row-p5 img'));
+      const pending14 = rowImgs14.filter(img => !img.complete || !img.naturalHeight);
+      if (pending14.length) {
+        Promise.all(pending14.map(img =>
+          (img.decode ? img.decode() : new Promise(r => {
+            img.addEventListener('load', r, { once: true });
+            img.addEventListener('error', r, { once: true });
+          })).catch(() => {})
+        )).then(() => requestAnimationFrame(setPortPaper5Height));
+        return;
+      }
+
+      requestAnimationFrame(() => {
+        const btBottom  = text5.getBoundingClientRect().bottom + window.scrollY;
+        const p5Top     = paper5.getBoundingClientRect().top + window.scrollY;
+        const naturalH  = clayPaper.naturalHeight && clayPaper.naturalWidth
+          ? Math.round(clayPaper.clientWidth * clayPaper.naturalHeight / clayPaper.naturalWidth)
+          : 915;
+        const computed  = Math.ceil(btBottom - p5Top + 28);
+        clayPaper.style.height = Math.max(naturalH, computed) + 'px';
+      });
+    }
+
+    function setPortPaper6Height() {
+      if (window.innerWidth <= 768) return;
+      const paper6    = document.querySelector('.port-scene.port-paper-6');
+      const body6     = document.querySelector('.port-paper-6-body');
+      const row6      = document.querySelector('.port-photos-row-p6');
+      const clayPaper = paper6 ? paper6.querySelector('.clay-paper') : null;
+      if (!paper6 || !body6 || !clayPaper) return;
+
+      const photo9 = paper6.querySelector('.port-photo-9');
+      const rowImgs = row6 ? Array.from(row6.querySelectorAll('img')) : [];
+      const allImgs = [photo9, ...rowImgs].filter(Boolean);
+      const pending = allImgs.filter(img => !img.complete || !img.naturalHeight);
+      if (pending.length) {
+        Promise.all(pending.map(img =>
+          (img.decode ? img.decode() : new Promise(r => {
+            img.addEventListener('load', r, { once: true });
+            img.addEventListener('error', r, { once: true });
+          })).catch(() => {})
+        )).then(() => requestAnimationFrame(setPortPaper6Height));
+        return;
+      }
+
+      requestAnimationFrame(() => {
+        const p6Top      = paper6.getBoundingClientRect().top + window.scrollY;
+        const bodyBottom = body6.getBoundingClientRect().bottom + window.scrollY;
+        const naturalH   = clayPaper.naturalHeight && clayPaper.naturalWidth
+          ? Math.round(clayPaper.clientWidth * clayPaper.naturalHeight / clayPaper.naturalWidth)
+          : 915;
+        const computed = Math.ceil(bodyBottom - p6Top + 65);
+        clayPaper.style.height = Math.max(naturalH, computed) + 'px';
+
+        // After setting paper height, measure how far photos overflow and add margin
+        requestAnimationFrame(() => {
+          const paperBottom = paper6.getBoundingClientRect().bottom + window.scrollY;
+          const rowBottom   = row6 ? row6.getBoundingClientRect().bottom + window.scrollY : paperBottom;
+          const overflow    = Math.max(0, rowBottom - paperBottom);
+          paper6.style.marginBottom = (overflow + 60) + 'px';
+        });
+      });
+    }
+
+    let _resizeTimer;
+    window.addEventListener('resize', () => {
+      clearTimeout(_resizeTimer);
+      _resizeTimer = setTimeout(() => {
+        requestAnimationFrame(() => {
+          const clayPage = document.querySelector('.project-page[data-project="clay-factory"]');
+          if (clayPage && !clayPage.hidden) positionClayText2();
+          const portPage = document.querySelector('.project-page[data-project="port-dhaka"]');
+          if (portPage && !portPage.hidden) { positionPortText3(); positionPortText4(); setPortPaper4Height(); positionPortText5(); setPortPaper6Height(); }
+        });
+      }, 120);
+    });
+
+    (async function nameSwapLoop() {
+      const primary = document.querySelector('.name-primary');
+      const alt     = document.querySelector('.name-alt');
+      const DUR = 300;
+
+      function animate(el, kf) {
+        el.style.animation = 'none';
+        void el.offsetWidth;
+        el.style.animation = `${kf} ${DUR}ms cubic-bezier(0.15,0,0.35,1) forwards`;
+        return new Promise(r => setTimeout(r, DUR));
+      }
+
+      while (true) {
+        await new Promise(r => setTimeout(r, 7000));
+        await animate(primary, 'name-exit');
+        await animate(alt, 'name-enter');
+        await new Promise(r => setTimeout(r, 7000));
+        await animate(alt, 'name-exit');
+        await animate(primary, 'name-enter');
+      }
+    })();
+
+    const hamburgerBtn = document.getElementById('hamburger');
+    if (hamburgerBtn) {
+      hamburgerBtn.addEventListener('click', () => {
+        hamburgerBtn.classList.toggle('open');
+        document.getElementById('nav-menu').classList.toggle('open');
+      });
+    }
+    // ── i18n ──
     (function () {
       const T = {
-        en: {
-          'nav.work':        'Projects',
-          'nav.about':       'About',
-          'nav.contact':     'Contact',
-          'hero.subtitle':   'MY WORKS',
-          'work.label':      'Selected Work',
-          'about.heading':   'About Me',
-          'about.label':     'About',
-          'about.body1':     'I\'m a documentary photographer from Poland, working on visual stories about cultures, traditions, and professions disappearing under economic and industrial change. I have traveled to many places around the world, documenting the lives of local people and their environments. I pair photography with written reportage, so each story carries the context behind the images.',
-          'about.body2':     'I hold a Master\'s Degree in Graphic Design from the Academy of Fine Arts in Katowice. I worked in the field as a design advisor, building data-driven dashboards for major brands including Pfizer, Lamborghini, and Gucci. This background shaped how I see and portray things, as well as how I understand people\'s needs and help solve their problems. My move toward documenting reality came from realizing that making an impact matters more than making money.',
-          'about.body3':     'I\'m available for editorial assignments, NGO field documentation, and collaborations with organizations working on issues around the world. Get in touch with me below.',
-          'contact.heading': 'LET\'S<br>TALK.',
-          'footer.rights':   'Bartech.jpg | est. 2020',
-          'footer.tagline':  'Documentary Photography &amp; Art Direction',
-          'ticker':          'Documentary Photography &amp; Art Direction',
-          'card.shipyard':   'Shipyard - Documentary Study',
-          'card.clayfactory':'Clay Factory',
-        },
         pl: {
-          'nav.work':        'Projekty',
-          'nav.about':       'O mnie',
-          'nav.contact':     'Kontakt',
-          'hero.subtitle':   'MOJE PRACE',
-          'work.label':      'Wybrane Prace',
-          'about.heading':   'O mnie',
-          'about.label':     'O mnie',
-          'about.body1':     'Jestem fotografem urodzonym w Polsce, skupiającym się na dokumentowaniu kultur, tradycji i zawodów zanikających pod wpływem globalnych przemian. Podróżuję po świecie, dokumentując życia lokalnych ludzi oraz otaczające ich środowiska. Często łączę fotografię z reportażem tekstowym i oprawą graficzną, dodając im w ten sposób dodatkowe warstwy opowieści.',
-          'about.body2':     'Z wykształcenia jestem magistrem projektowania graficznego Akademii Sztuk Pięknych w Katowicach, którą ukończyłem z wyróżnieniem, realizując projekt poświęcony dystopiom w popkulturze. Pracowałem w branży jako doradca do spraw designu i interfejsu użytkownika dla największych firm, takich jak Pfizer, Lamborghini czy Gucci.',
-          'about.body3':     'Artystyczne wykształcenie i analityczne doświadczenia zawodowe ukształtowały sposób, w jaki postrzegam, ale też to, jak przedstawiam świat. Przy każdym projekcie staram się zrozumieć zarówno problem, jak i potrzeby ludzi.',
-          'about.body4':     'Realizuję fotoreportaże, projekty dokumentalne oraz sesje dla firm i organizacji pozarządowych, jednocześnie chętnie angażując się w wolontariat i działania charytatywne. W celu nawiązania współpracy, skontaktuj się ze mną.',
-          'contact.heading': 'POROZMAWIAJMY.',
-          'footer.rights':   'Bartech.jpg | est. 2020',
-          'footer.tagline':  'Fotografia Dokumentalna &amp; Reżyseria Artystyczna',
-          'ticker':          'Fotografia Dokumentalna &amp; Reżyseria Artystyczna',
-          'card.shipyard':   'Stocznia - Projekt Dokumentalny',
-          'card.clayfactory':'Cegielnia - Dhaka',
+          'nav-date-jan':  'Sty 2026',
+          'nav-date-tba':  'TBA',
+          'nav-port':      'Port, Dhaka',
+          'nav-clay':      'Cegielnia, Dhaka',
+          'nav-hk':        'Ulice Hongkongu',
+          'nav-wip':       'W trakcie',
+          'nav-about':     'O mnie',
+          'nav-contact':   'Kontakt',
+          'title':           'Cegielnia',
+          'meta-type-label': 'Rodzaj projektu:',
+          'meta-type-value': 'Fotoreportaż',
+          'meta-date-label': 'Data realizacji:',
+          'meta-loc-label':  'Lokalizacja:',
+          'meta-loc-value':  'Bangladesz, Dhaka',
+          'intro-p1': 'W młodości często odwiedzałem stare, opuszczone budynki. Wychowując się w regionie mającym bogatą, industrialną historię, mogłem przebierać w potencjalnych lokacjach do odwiedzenia — od dawnych szpitali po upadłe kopalnie. Spośród wszystkich miejsc najbardziej zapadła mi w pamięć odwiedzona w 2013 roku opuszczona cegielnia — majestatyczny kompleks ogromnych silosów z długimi korytarzami i labiryntem podziemnych przejść. Nie potrafię powiedzieć, co w tamtym czasie przyciągało mnie do tego typu miejsc, ale wiem, że nigdy nie wyzbyłem się tej fascynacji.',
+          'intro-p2': '13 lat później, w styczniu 2026 roku, ponownie miałem okazję odwiedzić cegielnię. Tym razem inną, oddaloną w linii prostej o około 6700 km od poprzedniej i w odróżnieniu od tamtej, nadal aktywną. Znajdowała się ona na obrzeżach Dhaki w Bangladeszu i była jedną z wielu działających w tej okolicy. Dużo mniejsza w skali, bo oprócz kilku wysokich kominów i rzędów cegieł rozstawionych na jej terenie mogłaby pozostać niezauważona.',
+          'block2-p1': 'Dotarłem do niej wczesnym porankiem. Teren nie był w żaden sposób ogrodzony i każdy mógł na niego wejść bez żadnej kontroli, jeśli nie liczyć przenikliwych spojrzeń pracowników. Podszedłem do ceglanego muru, przy którym zbierali się ludzie, i zanim sięgnąłem po aparat, upewniłem się, czy nie mają nic przeciwko dokumentowaniu ich pracy. Najbardziej przekonującym z moich argumentów była najprawdopodobniej taka*.',
+          'block2-p2': 'Sam proces przeładunku cegieł, choć pracochłonny, wydawał się niezłożony, co wpływało na fakt, że brali w nim udział ludzie o bardzo zróżnicowanym profilu demograficznym. Kobiety przerzucały ceglane bloczki do rąk swoich mężów. Ci układali je na przyczepach zmodyfikowanych rowerów i transportowali do następnego etapu łańcucha produkcyjnego. W tym wszystkim, pomiędzy pracującymi członkami rodzin, krzątały się ich dzieci. Ich skóry, podobnie jak skóry wszystkich osób w okolicy, były pokryte pomarańczowym pyłem. Był wszechobecny — wdzierał się w nozdrza i oczodoły. Na twarzy jednego z pracujących chłopców dostrzegłem, jak kropla potu przedziera się w dół przez warstwę jaskrawego osadu.',
+          'block3-p1': 'Jednym z często poruszanych tematów dotyczących Bangladeszu jest kwestia pracujących dzieci. Sam wyzysk klasy robotniczej nie jest tak rażący dla odbiorców z zewnątrz jak fakt, że częścią tej taniej siły roboczej są również osoby nieletnie. Podczas mojej wizyty wielokrotnie byłem świadkiem sytuacji, w których kilkuletnie dzieci asystowały dorosłym najczęściej krążąc wokół nich lub wykonując proste zadania. Tutaj jednak ten problem był bardziej wyeksponowany. Młodzi chłopcy pracowali — lub przynajmniej próbowali — na równi ze swoimi opiekunami, w pocie czoła przenosząc gliniane cegły.',
+          'block4-p1': 'W dalszej części terenu produkcyjnego można było dostrzec rozciągające się po horyzont rzędy cegieł czekających na wypalenie w jednym z wielu tutejszych pieców. Każdy z nich wyrastał w górę wysokim na kilkanaście metrów kominem, sączącym gęsty dym. Każdy z nich mógł zostać rozgrzany do około 900 stopni Celsjusza i zamienić plastyczny surowiec w twardy, gotowy produkt. Przeszedłem kilkaset metrów przez ceglany labirynt i dotarłem na obrzeża — do niskich chat, z których dobiegał głośny, mechaniczny dźwięk.',
+          'block5-p1': 'Podwórze pokryte było stosami białych worków wypełnionych nieznaną mi zawartością, które dla dzieci tworzyły prowizoryczny plac zabaw. U progu jednej z chat stał mężczyzna z twarzą okrytą chustą. Z bliska jego spojrzenie było przeszywające. Miał piękne lazurowo-szare oczy, pokryte popękanymi od zanieczyszczeń naczynkami krwionośnymi.',
+          'block5-p2': 'Obsługiwał maszynę będącą źródłem dręczącego hałasu. Do dużego otworu na górze urządzenia upychał gołymi rękoma plastikowe butelki, foliowe reklamówki i wszelkiego rodzaju opakowania, które po chwili zamieniały się w drobne, kolorowe wióry. Wióry identyczne z tymi, które wydobywały się z worków ugniatanych stopami bawiących się dzieci. Spytałem jednego z moich lokalnych towarzyszy, do czego tutejsi ludzie wykorzystują drobinki zmielonego plastiku.',
+          'block5-p3': '„Dzięki niemu pracują te piece" — odrzekł.',
+          'port-title':      'Port',
+          'port-meta-type':  'Fotoreportaż',
+          'port-meta-date':  'Sty 2026',
+          'port-meta-loc':   'Bangladesz, Dhaka',
+          'port-intro-p1':   'Słońce dopiero wstało – wywnioskowałem to patrząc na zegarek, ponieważ niebo było przysłonięte gęstą zawiesiną, której zapach początkowo drażnił płuca, lecz z czasem stał się obojętny. Ulica u wybrzeży rzeki Burigangi była pełna aut, straganów lokalnych sprzedawców i ludzi poruszających się w dynamicznym rytmie w każdym możliwym kierunku.',
+          'port-intro-p2':   'Opuściłem vana zaparkowanego pośrodku zgiełku i przecisnąłem się przez tłum w górę drogi, stopniowo wchodząc w węższe i spokojniejsze uliczki, w których bez pomocy lokalnego przyjaciela zapewne dawno bym się zgubił. Niloy jest fotografem urodzonym w Bangladeszu; pytany o zawód, dumnie odpowiada, że zajmuje się wszystkim, czego mogę od niego potrzebować. Dziś akurat pełni rolę przewodnika i zabiera mnie w miejsce bez adresu i ujednoliconej nazwy.',
+          'port-body-p1':    'Po pokonaniu krótkiego, ceglanego labiryntu dotarliśmy do wybrzeża. Moim oczom ukazał się brzeg rzeki w całości pokryty ogromnymi, niszczejącymi statkami osadzonymi bezpośrednio na piaszczystej glebie. Ich wielkie kadłuby – w latach świetności pokryte lakierami jaskrawych kolorów – zdominowała rdza i odpadające płaty farby. Niektóre z jednostek pozbawiono kluczowych elementów już jakiś czas temu, podczas gdy reszta nadal czekała w kolejce do rozbiórki.',
+          'port-body-p2':    'Podszedłem bliżej nabrzeża, bliżej ludzi tworzących to nietypowe, aczkolwiek fascynujące dla mnie miejsce. Widząc grupkę mężczyzn popijających herbatę na tle metalowych gigantów, sięgnąłem po aparat. W tym samym momencie zostałem osaczony przez gromadkę dzieci, które pojawiły się jakby znikąd. Energicznie machały do mnie, wyciągając ręce z widoczną ekscytacją na twarzach. Każdemu z nich dałem mały podarunek przywieziony z Polski, zgodnie z zaleceniami Niloya, i wraz z grupką nowych kompanów przemieściłem się wzdłuż wybrzeża. Pośród szkieletów statków grupy robotników pracowały przy dźwięku pił i spawarek; duże, podniszczone budynki mieszkalne z warsztatami zajmującymi pierwsze piętra górowały nad okolicą tętniącą życiem. Fotografując ten rejon, spotkałem się z mieszkańcami, którzy na mój widok przerywali pracę i prosili mnie o zdjęcie. To, co urzekło mnie w Bangladeszu w trakcie mojego krótkiego pobytu, to fakt, że tutejsi ludzie wydawali mi się być napędzani ciekawością. Zazwyczaj nie chowali twarzy w dłoniach na widok obiektywu, a często nawet eksponowali w jego stronę szerokie uśmiechy. Jeden z chłopaków przemierzających uliczki pełne warsztatów zaczepił mnie, pytając, skąd jestem. Po krótkiej dyskusji składającej się przede wszystkim z domysłów wydobyłem od niego informację, że mieszka w jednym z budynków przed nami. Mówiąc to, emanował dumą, mimo że blok wyglądał na częściowo opuszczony, a jego lata świetności – jeśli takowe kiedykolwiek miał – minęły dawno temu. Chwalił sobie fakt, że całe jego życie toczy się dookoła tego właśnie miejsca. Prawdopodobnie z powodu zbyt dużych różnic kulturowych nie byłem w stanie zrozumieć jego entuzjazmu, ale na pewno mu go zazdrościłem.',
+          'port-body-p4':    'Chciałem się dokładniej przyjrzeć samemu procesowi rozbiórki maszyn, z których pozyskiwano metal. Bliżej brzegu, pomiędzy kadłubami osadzonych statków, praca nie ustawała. Osoba kucająca na prowizorycznym rusztowaniu stworzonym z kołyszącej się deski podwieszonej na grubym sznurze przy użyciu piły tarczowej wycinała duży płat metalu; inny mężczyzna gołymi rękami mieszał w zardzewiałej beczce czarną substancję przypominającą olej silnikowy. Całe otoczenie wrzało, odgłos narzędzi mieszał się z rytmicznymi krzykami motywującymi ludzi do wpychania ciężkich elementów pod górę nabrzeża. W tym chaosie zauważyłem jednego młodego chłopaka, który przemierzał okolicę odziany w długi, pomarańczowy szal. Był ponadprzeciętnie wysoki i sprawiał wrażenie, jakby nie należał do tego miejsca – nie brał udziału w żadnej czynności, a jedynie obserwował wszystko uważnie z boku. Spytany o to, jaką pełni tutaj rolę, nie odpowiedział, a jedynie subtelnie się uśmiechnął. Byłem ciekaw jego historii i tego, dlaczego nie jest w stanie się z nami komunikować inaczej niż dzięki gestom, nawet gdy zostaje zagadnięty w swoim ojczystym języku. Jego widok – gdy stał dumnie na tle iskier strzelających z rudych płatów metalu – jest tym, co najbardziej utkwiło w mojej pamięci. Nigdy nie poznałem jego historii, nawet gdy po czasie pytałem o nią tutejszych ludzi.',
+          'port-body-p5':    'W losowych miejscach rozsianych na terenie placówki znajdowałem coraz więcej dziur wydrążonych w ziemi, służących za formy odlewów. Jedna z alei miała ich znacznie więcej – tutaj też gęsty dym utrzymywał się nisko przy ziemi pomiędzy wąskimi ścianami budynków. Nawet niektórzy z miejscowych przysłaniali swoje drogi oddechowe grubymi gamchami – bawełnianymi chustami noszonymi na co dzień na szyi. Zauważyłem, że wokół jednej z dziur zaczynają gromadzić się mężczyźni; Niloy zasugerował, żebym podszedł bliżej tłumu, bo zaraz rozpocznie się jeden z najbardziej wymagających procesów w okolicy. Pośrodku placu stał starszy mężczyzna z długą, siwą brodą i wydawał polecenia otaczającym go pomocnikom. Jeden z nich przy użyciu długiego pręta uchylił wieko pobliskiej dziury. Jaskrawy, pomarańczowy blask rozświetlił jej ściany, a w górę uniósł się gęsty dym, który powoli zmieniał barwę z ciemnoszarej na przytłumioną żółć. Pracownicy stopniowo wrzucali do otworu składowane wokół odpady, za każdym razem uwalniając bryzgi rozżarzonego, płynnego metalu spadające w pobliżu ich bosych stóp. Po kilku minutach, gdy dym zaczął przygasać, a cały surowiec zmienił swój stan skupienia, przenieśli go do następnego pomieszczenia, gdzie czekało go nowe życie.',
+          'port-body-p6':    'Pośród wielu rażących sytuacji, do których zdążyłem się przyzwyczaić, niektóre wciąż były dla mnie szokujące. Nie mogłem wyjść z podziwu, jak miejscowi posługują się niebezpiecznymi narzędziami, bez żadnych zabezpieczeń. Używanie butli gazowej jako stopnia, żeby dosięgnąć piłą tarczową wyższego poziomu? Trzymanie się gołą dłonią ostrej krawędzi zardzewiałego metalu? Wspomniana wcześniej huśtawka z deski służąca za rusztowanie? Na każdym kroku podobne sytuacje, które musiały być codziennością i prawdopodobnie doprowadzały do wielu wypadków – których statystyk oczywiście nikt nie prowadził. Widząc to wszystko, nietrudno było sobie odpowiedzieć na pytanie, dlaczego akurat w to miejsce trafiają wszystkie statki kończące swój żywot. Dlaczego znaczna część światowej floty kończy swój kurs w Bangladeszu, Indiach czy Pakistanie?',
+          'port-body-p7':    'Średni żywot jednostek pływających to zwykle 25–30 lat. Po tym czasie większość z nich staje się zbyt droga w utrzymaniu. Gdy statek przestaje przynosić zyski, zostaje wysłany do rozbiórki, lecz zanim to się stanie, jest sprzedawany pośrednikom, którzy najczęściej zmieniają jego oflagowanie oraz nazwę – w ten sposób duże firmy mogą się zdystansować od odpowiedzialności i zmartwień. Subkontynent indyjski jest idealnym miejscem do tego typu operacji ze względu na koszty. Wynagrodzenia plasują się tutaj pośród jednych z najniższych na świecie, cała praca odbywa się przy użyciu prostych i tanich narzędzi i nie wymaga niemal żadnej infrastruktury. Podobne przedsięwzięcia w Europie czy Ameryce Północnej są przeprowadzane w kontrolowanych środowiskach, z zachowaniem norm bezpieczeństwa i poszanowaniem pracownika, a potencjalnie szkodliwe dla środowiska substancje muszą być utylizowane. To wszystko generuje dodatkowe koszty. Międzynarodowe umowy, takie jak Konwencja Bazylejska, ograniczają transgraniczne przemieszczanie niebezpiecznych odpadów, jednak dzięki istnieniu tak zwanej szarej strefy firmy są w stanie sprzedawać swoje jednostki na chwilę przed tym, nim zostaną one uznane za odpad – omijając w ten sposób restrykcje. Zanim tony zniszczonego metalu dopłyną do kraju, w którym mają zostać rozmontowane, ich oryginalny właściciel już dawno zapomina o ich istnieniu, a poczucie odpowiedzialności – jeśli takowe kiedykolwiek istniało – znika.',
+          'port-body-p3':    'Lokale na dolnych piętrach budynków oferowały różnorakie usługi – od sprzedaży produktów spożywczych, w które zaopatrywali się tutejsi pracownicy, po małe warsztaty wytwarzające narzędzia z przetworzonego metalu. Zza jednej z blaszanych bram dobiegał intensywny hałas przypominający pracę silnika samolotu. Zbliżając się do niego, czułem, że wokół robi się cieplej, a mój poliestrowy t-shirt coraz bardziej przykleja się do ciała. Wszedłem do środka, przechodząc pod metalową kurtyną. W pomieszczeniu o powierzchni zaledwie kilku metrów kwadratowych dwaj masywni mężczyźni smagali podłogę pracowni rozżarzonym ogniem palnika podpiętego do butli gazowej leżącej pod ścianą. Wyjaśniono mi, że miejsce to służy do tworzenia odlewów, które następnie zostaną wypełnione roztopionym metalem pozyskanym z rozbiórki statków. W tym konkretnym przypadku formy przygotowywano do tworzenia śrub napędowych o średnicy nie większej niż dwa metry. Produkt końcowy zapewne zostanie wykorzystany przy budowie nowej jednostki i w ten sposób cykl życia materiału zatoczy koło.',
+        },
+        en: {
+          'nav-date-jan':  'Jan 2026',
+          'nav-date-tba':  'TBA',
+          'nav-port':      'Port, Dhaka',
+          'nav-clay':      'Clay Factory, Dhaka',
+          'nav-hk':        'Streets of Hong Kong',
+          'nav-wip':       'Work in Progress',
+          'nav-about':     'About Me',
+          'nav-contact':   'Contact',
+          'title':           'Clay Factory',
+          'meta-type-label': 'Project type:',
+          'meta-type-value': 'PHOTO ESSAY',
+          'meta-date-label': 'Date:',
+          'meta-loc-label':  'Location:',
+          'meta-loc-value':  'Bangladesh, Dhaka',
+          'intro-p1': 'As a child I often visited old, abandoned buildings. Growing up in a region with a rich industrial history, I had plenty of potential places to explore — from former hospitals to defunct coal mines. Of all of them, the one that stayed with me most was an abandoned brickyard I visited in 2013 — a majestic complex of enormous silos with long corridors and a labyrinth of underground passages. I can\'t say what drew me to places like that at the time, but I know I never lost that fascination.',
+          'intro-p2': 'Thirteen years later, in January 2026, I had the chance to visit a brickyard again. A different one this time — roughly 6,700 kilometres from the last, and unlike that one, still very much in operation. It sat on the outskirts of Dhaka, Bangladesh, one of many working sites in the area. Small enough in scale that, if not for its tall chimneys and the rows of bricks spread across its grounds, it could easily go unnoticed.',
+          'block2-p1': 'I arrived early in the morning. The site was completely unfenced — anyone could walk in without being stopped, if you set aside the piercing stares of the workers. I approached the brick wall where people had gathered, and before reaching for my camera I made sure they had no objection to being documented. My most convincing argument was probably this*.',
+          'block2-p2': 'The brick-handling process itself, though labour-intensive, seemed straightforward — which was why people of widely varying demographics took part in it. Women tossed brick blocks to their husbands\' hands. The men stacked them onto modified bicycle trailers and carried them to the next stage of the production chain. All the while, between the working family members, their children bustled about. Their skin, like everyone else\'s in the area, was coated in orange dust. It was everywhere — working its way into nostrils and eye sockets. On the face of one of the working boys I watched a bead of sweat cut its way down through a layer of vivid sediment.',
+          'block3-p1': 'One of the most frequently discussed topics concerning Bangladesh is child labour. The exploitation of the working class itself is not as jarring for outside observers as the fact that minors form part of that cheap workforce. During my visit I repeatedly witnessed situations where young children assisted adults — mostly circling around them or carrying out simple tasks. Here, though, the issue was more exposed. Young boys worked — or at least tried to — on equal terms with their guardians, hauling clay bricks in the sweltering heat.',
+          'block4-p1': 'Further into the production site, rows of bricks stretched to the horizon, waiting to be fired in one of the many kilns on the grounds. Each kiln rose skyward in a chimney several storeys tall, seeping thick smoke. Each one could be heated to around 900 degrees Celsius, turning raw clay into a hard, finished product. I walked several hundred metres through the brick labyrinth and reached the outskirts — low huts from which a loud, mechanical noise was coming.',
+          'block5-p1': 'The yard was covered in piles of white sacks filled with a material unknown to me, which the children had turned into a makeshift playground. In the doorway of one of the huts stood a man with his face wrapped in cloth. Up close his gaze was piercing. He had beautiful blue-grey eyes, their blood vessels cracked from pollution.',
+          'block5-p2': 'He was operating the machine that was the source of the relentless noise. Into a large opening at the top of the device he was stuffing, bare-handed, plastic bottles, plastic bags, and all manner of packaging, which in moments became small, colourful shavings — identical to those spilling out of the sacks being kneaded underfoot by the playing children. I asked one of my local companions what people here use the ground plastic for.',
+          'block5-p3': '"That\'s what keeps the kilns running," he said.',
+          'port-title':      'Port',
+          'port-meta-type':  'Photo Essay',
+          'port-meta-date':  'Jan 2026',
+          'port-meta-loc':   'Bangladesh, Dhaka',
+          'port-intro-p1':   'The sun had only just risen — I gathered this from my watch, because the sky was blanketed by a thick haze whose smell had at first irritated my lungs, though over time I had grown indifferent to it. The street along the banks of the Buriganga River was full of cars, the stalls of local vendors, and people moving in every possible direction to their own frantic rhythms.',
+          'port-intro-p2':   'I stepped out of the van parked amid the commotion and pushed through the crowd up the road, gradually working my way into narrower, quieter alleys I would certainly have lost myself in without a local friend\'s help. Niloy is a photographer born in Bangladesh; when asked about his profession, he proudly says he does whatever I might need from him. Today he is playing the role of guide, taking me to a place with no address and no fixed name.',
+          'port-body-p1':    'After navigating a short brick labyrinth, we reached the shore. Before me stretched a riverbank entirely covered in enormous, decaying ships resting directly on the sandy ground. Their great hulls — once painted in vivid colours in their heyday — were now dominated by rust and peeling paint. Some of the vessels had been stripped of essential components some time ago, while the rest still waited in line for demolition.',
+          'port-body-p2':    'I moved closer to the waterfront, closer to the people who made this unusual yet fascinating place what it was. Spotting a small group of men drinking tea against the backdrop of the metal giants, I reached for my camera. At the same moment I was surrounded by a cluster of children who seemed to appear from nowhere. They waved at me energetically, reaching out with visible excitement on their faces. I gave each of them a small gift brought from Poland, as Niloy had advised, and moved along the shore with my small group of new companions. Amid the skeletons of ships, groups of workers laboured to the sound of saws and welding torches; large, dilapidated residential buildings with workshops occupying their ground floors loomed over the thriving area. As I photographed the district, the locals I met would stop their work at the sight of me and ask to have their picture taken. What struck me about Bangladesh during my brief stay was that the people here seemed to be driven by curiosity. They rarely hid their faces from the camera, and often turned broad smiles toward it. One of the young men wandering the workshop-lined alleyways stopped me and asked where I was from. After a short exchange that consisted mostly of guesswork, I learned he lived in one of the buildings ahead of us. He spoke of it with pride, even though the block looked partly abandoned and its better days — if it had ever had any — were long past. He valued the fact that his entire life revolved around this very place. The cultural gap was probably too wide for me to truly understand his enthusiasm, but I certainly envied him it.',
+          'port-body-p3':    'The ground-floor premises of the buildings offered a range of services — from selling food to the local workers to small workshops producing tools from recycled metal. From behind one of the tin gates came an intense noise resembling an aircraft engine. As I approached, I could feel the surrounding air growing warmer and my polyester t-shirt clinging ever more to my body. I stepped inside through a metal curtain. In a room no more than a few square metres across, two powerfully built men were sweeping the workshop floor with a naked jet of flame from a burner attached to a gas cylinder lying against the wall. I was told the space was used to prepare casting moulds that would then be filled with molten metal salvaged from the ship-breaking. In this particular case, the moulds were being made for propeller shafts up to two metres in diameter. The finished product would most likely find its way into the construction of a new vessel, and in that way the material\'s life cycle would come full circle.',
+          'port-body-p4':    'I wanted to get a closer look at the actual process of dismantling the machinery from which the metal was extracted. Closer to the shore, between the hulls of the beached ships, work never stopped. Someone crouching on a makeshift scaffold — a swinging plank hung from a thick rope — was cutting away a large sheet of metal with a circular saw; another man was stirring a black, engine-oil-like substance in a rusty barrel with his bare hands. The whole scene was seething; the sound of tools mingled with rhythmic shouts urging men to push heavy components up the embankment. Amid the chaos I noticed a young man moving through the area wearing a long orange shawl. He was unusually tall and carried an air of not belonging there — he wasn\'t taking part in any task, only watching everything attentively from the side. Asked what role he played here, he didn\'t answer, but gave a quiet smile. I found myself curious about his story and why he seemed unable to communicate with us in any way other than through gestures, even when spoken to in his own language. The image of him standing proudly against a backdrop of sparks flying from the rust-red metal sheets is the one that stayed with me most. I never learned his story, even when I asked the locals about him later.',
+          'port-body-p5':    'Scattered at random points across the yard, I kept finding more and more holes dug into the earth — moulds for castings. One of the alleys had far more of them; here too a dense smoke hung low to the ground between the narrow walls of the buildings. Some of the locals had even covered their airways with thick gamchas — the cotton scarves they wear around their necks every day. I noticed men beginning to gather around one of the holes; Niloy suggested I move closer to the crowd, as one of the most demanding processes in the area was about to begin. In the centre of the courtyard stood an elderly man with a long grey beard, issuing instructions to the helpers around him. One of them used a long rod to lift the lid of a nearby hole. A vivid orange glow lit up its walls, and a thick smoke rose upward, slowly shifting in colour from dark grey to a muted yellow. The workers fed the waste materials stacked around the opening into the hole one by one, each time releasing spatters of incandescent molten metal that landed near their bare feet. A few minutes later, when the smoke began to fade and all the raw material had changed its state, they carried it to the next room, where a new life was waiting for it.',
+          'port-body-p6':    'Among the many jarring situations I had grown used to, some still managed to shock me. I couldn\'t stop marvelling at how the locals handled dangerous tools with no safety measures whatsoever. Using a gas cylinder as a step to reach a higher level with a circular saw? Gripping the sharp edge of rusted metal with a bare hand? The plank-swing scaffolding mentioned earlier? At every turn, situations like these — which must have been everyday occurrences and probably led to countless accidents whose statistics, of course, no one kept. Seeing all of this, it wasn\'t hard to answer the question of why this place ends up receiving all the ships reaching the end of their lives. Why a significant portion of the world\'s fleet finishes its course in Bangladesh, India, or Pakistan.',
+          'port-body-p7':    'The average lifespan of a seagoing vessel is usually 25–30 years. After that, most of them become too expensive to maintain. When a ship stops generating profit, it is sent for demolition — but before that happens, it is sold to middlemen who typically change its flag and name, allowing large companies to distance themselves from any liability or concern. The Indian Subcontinent is an ideal location for this kind of operation due to costs. Wages here are among the lowest in the world, all the work is carried out with simple and cheap tools, and it requires almost no infrastructure. Similar operations in Europe or North America are conducted in controlled environments, with safety standards maintained and workers\' rights respected, and substances potentially harmful to the environment must be properly disposed of. All of this generates additional costs. International agreements such as the Basel Convention restrict the cross-border movement of hazardous waste, but through what is known as a grey zone, companies are able to sell their vessels just before they would be classified as waste — bypassing the restrictions entirely. By the time tonnes of worn-out metal reach the country where they are to be dismantled, the original owner has long since forgotten they ever existed, and any sense of responsibility — if it ever existed at all — has vanished.',
         }
       };
 
-      function buildTicker(t) {
-        const sep = '<span class="ticker-sep">/</span>';
-        return (`01.05.2026${sep}Kraków, Poland${sep}${t['ticker']}${sep}`).repeat(6);
-      }
+      let lang = 'pl';
 
-      function applyLang(lang) {
-        const t = T[lang];
+      function applyLang(l) {
+        lang = l;
+        const dict = T[l];
         document.querySelectorAll('[data-i18n]').forEach(el => {
-          el.innerHTML = t[el.dataset.i18n] ?? el.innerHTML;
+          const key = el.dataset.i18n;
+          if (dict[key] !== undefined) el.textContent = dict[key];
         });
-        document.querySelectorAll('[data-lang-block]').forEach(function(el) {
-          el.style.display = el.getAttribute('data-lang-block') === lang ? '' : 'none';
+        document.querySelectorAll('.lang-btn').forEach(btn => {
+          btn.classList.toggle('is-active', btn.dataset.lang === l);
         });
-        document.querySelectorAll('.ticker-text').forEach(el => {
-          el.innerHTML = buildTicker(t);
+        document.querySelectorAll('.lang-switch, .nav-lang-switch').forEach(sw => {
+          sw.dataset.active = l;
         });
-        document.documentElement.lang = lang;
-        document.querySelectorAll('.lang-btn').forEach(b => {
-          b.setAttribute('aria-pressed', b.dataset.lang === lang ? 'true' : 'false');
-        });
-        document.title = T[lang]['footer.tagline'].replace(/&amp;/g, '&')
-                       .replace('Documentary Photography', 'B.jpg — Documentary Photography')
-                       .replace('Fotografia Dokumentalna', 'B.jpg — Fotografia Dokumentalna');
-      }
-
-      function playKeyClick() {
-        try {
-          const ctx = new (window.AudioContext || window.webkitAudioContext)();
-          const t   = ctx.currentTime;
-
-          // — Click transient —
-          const bufLen = Math.floor(ctx.sampleRate * 0.003);
-          const buf    = ctx.createBuffer(1, bufLen, ctx.sampleRate);
-          const data   = buf.getChannelData(0);
-          for (let i = 0; i < bufLen; i++) data[i] = Math.random() * 2 - 1;
-
-          const click  = ctx.createBufferSource();
-          click.buffer = buf;
-
-          const cg     = ctx.createGain();
-          cg.gain.setValueAtTime(0.4, t);
-          cg.gain.exponentialRampToValueAtTime(0.001, t + 0.003);
-
-          click.connect(cg); cg.connect(ctx.destination);
-          click.start(t); click.stop(t + 0.004);
-
-          // — Key thud —
-          const osc    = ctx.createOscillator();
-          osc.type     = 'sine';
-          osc.frequency.setValueAtTime(220, t);
-          osc.frequency.exponentialRampToValueAtTime(80, t + 0.05);
-
-          const og     = ctx.createGain();
-          og.gain.setValueAtTime(0.25, t);
-          og.gain.exponentialRampToValueAtTime(0.001, t + 0.06);
-
-          osc.connect(og); og.connect(ctx.destination);
-          osc.start(t); osc.stop(t + 0.065);
-
-        } catch (e) { /* audio not available */ }
+        document.documentElement.lang = l;
       }
 
       document.querySelectorAll('.lang-btn').forEach(btn => {
-        btn.addEventListener('click', () => {
-          playKeyClick();
-          const lang = btn.dataset.lang;
-          localStorage.setItem('lang', lang);
-          document.querySelectorAll('.lang-btn').forEach(b => {
-            b.classList.toggle('active', b.dataset.lang === lang);
-          });
-          applyLang(lang);
-        });
+        btn.addEventListener('click', () => applyLang(btn.dataset.lang));
       });
+      applyLang('pl');
+    })();
 
-      // Restore saved language on page load (default: en)
-      const savedLang = localStorage.getItem('lang') || 'en';
-      document.querySelectorAll('.lang-btn').forEach(b => {
-        b.classList.toggle('active', b.dataset.lang === savedLang);
-      });
-      applyLang(savedLang);
-    }());
-
-    // ── Mobile burger menu ────────────────────────────────────────────────────
+    // ── lightbox ──
     (function () {
-      const burger = document.querySelector('.nav-burger');
-      const menu   = document.getElementById('mobile-menu');
+      const lb        = document.getElementById('clay-lb');
+      const lbImg     = lb.querySelector('.clay-lb-img');
+      const lbClose   = lb.querySelector('.clay-lb-close');
+      const lbPrev    = lb.querySelector('.clay-lb-prev');
+      const lbNext    = lb.querySelector('.clay-lb-next');
+      const lbCounter = lb.querySelector('.clay-lb-counter');
+      const lbBd      = lb.querySelector('.clay-lb-backdrop');
 
-      function openMenu() {
-        menu.classList.add('open');
-        burger.classList.add('open');
-        burger.setAttribute('aria-expanded', 'true');
-        burger.setAttribute('aria-label', 'Close menu');
-        menu.setAttribute('aria-hidden', 'false');
-        document.body.style.overflow = 'hidden';
-        const firstLink = menu.querySelector('a, button');
-        if (firstLink) firstLink.focus();
+      const SELECTOR =
+        '.clay-photo-1, .clay-photos-row img, .clay-photo-4,' +
+        '.clay-photos-row-2 img, .clay-photo-7, .clay-photos-row-3 img';
+
+      let photos = [], current = 0;
+
+      function getPhotos() {
+        const p = document.querySelector('.project-page[data-project="clay-factory"]');
+        return p ? Array.from(p.querySelectorAll(SELECTOR)) : [];
       }
 
-      function closeMenu() {
-        menu.classList.remove('open');
-        burger.classList.remove('open');
-        burger.setAttribute('aria-expanded', 'false');
-        burger.setAttribute('aria-label', 'Open menu');
-        menu.setAttribute('aria-hidden', 'true');
+      function show(idx) {
+        current = ((idx % photos.length) + photos.length) % photos.length;
+        lbImg.classList.add('is-loading');
+        lbImg.onload = () => lbImg.classList.remove('is-loading');
+        lbImg.src = photos[current].src;
+        lbImg.alt = photos[current].alt || '';
+        lbCounter.textContent = (current + 1) + ' / ' + photos.length;
+      }
+
+      function open(imgs, idx) {
+        photos = imgs;
+        show(idx);
+        lb.setAttribute('aria-hidden', 'false');
+        lb.classList.add('is-open');
+        document.body.style.overflow = 'hidden';
+      }
+
+      function close() {
+        lb.classList.remove('is-open');
+        lb.setAttribute('aria-hidden', 'true');
         document.body.style.overflow = '';
       }
 
-      burger.addEventListener('click', () => {
-        menu.classList.contains('open') ? closeMenu() : openMenu();
+      lbClose.addEventListener('click', close);
+      lbBd.addEventListener('click', close);
+      lbPrev.addEventListener('click', () => show(current - 1));
+      lbNext.addEventListener('click', () => show(current + 1));
+
+      document.addEventListener('keydown', e => {
+        if (!lb.classList.contains('is-open')) return;
+        if (e.key === 'Escape')      close();
+        if (e.key === 'ArrowLeft')   show(current - 1);
+        if (e.key === 'ArrowRight')  show(current + 1);
       });
 
-      // Close when any mobile link is clicked
-      menu.querySelectorAll('a').forEach(link => {
-        link.addEventListener('click', closeMenu);
+      document.addEventListener('click', e => {
+        const img = e.target.closest(SELECTOR);
+        if (!img) return;
+        const imgs = getPhotos();
+        const idx  = imgs.indexOf(img);
+        if (idx !== -1) open(imgs, idx);
       });
-    }());
-
-    (function () {
-      const canvas = document.getElementById('grain-canvas');
-      const ctx    = canvas.getContext('2d');
-      const off    = document.createElement('canvas');
-      const octx   = off.getContext('2d');
-      const SCALE  = 2;
-
-      function resize() {
-        canvas.width = off.width  = Math.ceil(window.innerWidth  / SCALE);
-        canvas.height = off.height = Math.ceil(window.innerHeight / SCALE);
-        seed();
-      }
-
-      function seed() {
-        const img = octx.createImageData(off.width, off.height);
-        const d = img.data;
-        for (let i = 0; i < d.length; i += 4) {
-          const v = Math.random() * 255 | 0;
-          d[i] = d[i + 1] = d[i + 2] = v;
-          d[i + 3] = 255;
-        }
-        octx.putImageData(img, 0, 0);
-        ctx.globalAlpha = 0.45;
-        ctx.drawImage(off, 0, 0);
-      }
-
-      resize();
-      window.addEventListener('resize', resize);
-      setInterval(seed, 80);
-    }());
-
-  // ── WebGL hero: two-pass blur → grain-displace ───────────────────────────────
-  (function () {
-    'use strict';
-
-    const TEXT     = 'B.JPG / PHOTOGRAPHY / DESIGN / ';
-    const DURATION = 38;
-
-    const canvas = document.getElementById('hero-canvas');
-    const gl = canvas.getContext('webgl', { alpha: true, premultipliedAlpha: true, antialias: false });
-    if (!gl) return;
-
-    const tc   = document.createElement('canvas');
-    const tctx = tc.getContext('2d');
-
-    // ── SVG filter for corner rounding (blur + alpha threshold) ──────────
-    const _ns  = 'http://www.w3.org/2000/svg';
-    const _svg = document.createElementNS(_ns, 'svg');
-    _svg.setAttribute('style', 'position:absolute;width:0;height:0;overflow:hidden');
-    const _flt  = document.createElementNS(_ns, 'filter');
-    _flt.setAttribute('id', 'hero-round');
-    const _blur = document.createElementNS(_ns, 'feGaussianBlur');
-    _blur.setAttribute('in', 'SourceGraphic');
-    _blur.setAttribute('result', 'b');
-    const _mat  = document.createElementNS(_ns, 'feColorMatrix');
-    _mat.setAttribute('in', 'b');
-    _mat.setAttribute('type', 'matrix');
-    _mat.setAttribute('values', '1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 50 -25');
-    _flt.appendChild(_blur); _flt.appendChild(_mat);
-    _svg.appendChild(_flt);
-    document.body.appendChild(_svg);
-
-    // ── Shared vertex shader ──────────────────────────────────────────────
-    const VS = `
-      attribute vec2 a_pos;
-      varying vec2 v_uv;
-      void main() {
-        v_uv = vec2(a_pos.x * .5 + .5, a_pos.y * .5 + .5);
-        gl_Position = vec4(a_pos, 0., 1.);
-      }`;
-
-    // ── Pass 1: symmetric multi-tap blur → FBO ────────────────────────────
-    const FS_BLUR = `
-      precision mediump float;
-      uniform sampler2D u_text;
-      uniform vec2 u_px;
-      varying vec2 v_uv;
-      void main() {
-        vec4 c = vec4(0.0);
-        vec2 p;
-        p=vec2( 7., 0.)*u_px; c+=(texture2D(u_text,v_uv+p)+texture2D(u_text,v_uv-p))*0.055;
-        p=vec2( 0., 7.)*u_px; c+=(texture2D(u_text,v_uv+p)+texture2D(u_text,v_uv-p))*0.055;
-        p=vec2( 5., 5.)*u_px; c+=(texture2D(u_text,v_uv+p)+texture2D(u_text,v_uv-p))*0.040;
-        p=vec2(-5., 5.)*u_px; c+=(texture2D(u_text,v_uv+p)+texture2D(u_text,v_uv-p))*0.040;
-        p=vec2(17., 0.)*u_px; c+=(texture2D(u_text,v_uv+p)+texture2D(u_text,v_uv-p))*0.038;
-        p=vec2( 0.,17.)*u_px; c+=(texture2D(u_text,v_uv+p)+texture2D(u_text,v_uv-p))*0.038;
-        p=vec2(12.,12.)*u_px; c+=(texture2D(u_text,v_uv+p)+texture2D(u_text,v_uv-p))*0.028;
-        p=vec2(-12.,12.)*u_px;c+=(texture2D(u_text,v_uv+p)+texture2D(u_text,v_uv-p))*0.028;
-        p=vec2(30., 0.)*u_px; c+=(texture2D(u_text,v_uv+p)+texture2D(u_text,v_uv-p))*0.018;
-        p=vec2( 0.,30.)*u_px; c+=(texture2D(u_text,v_uv+p)+texture2D(u_text,v_uv-p))*0.018;
-        p=vec2(21.,21.)*u_px; c+=(texture2D(u_text,v_uv+p)+texture2D(u_text,v_uv-p))*0.012;
-        p=vec2(-21.,21.)*u_px;c+=(texture2D(u_text,v_uv+p)+texture2D(u_text,v_uv-p))*0.012;
-        gl_FragColor = c;
-      }`;
-
-    // ── Pass 2: grain-displace blurred FBO, composite with original text ──
-    const FS_COMP = `
-      precision mediump float;
-      uniform sampler2D u_blurred;
-      uniform sampler2D u_text;
-      uniform sampler2D u_grain;
-      uniform vec2 u_px;
-      uniform vec2 u_tile;
-      varying vec2 v_uv;
-      void main() {
-        // Grain displacement — tile factor set per-frame to keep cell size constant in pixels
-        vec2 gc   = fract(v_uv * u_tile);
-        vec2 gn   = texture2D(u_grain, gc).rg - texture2D(u_grain, fract(gc + 0.5)).rg;
-        vec2 gOff = gn * u_px * 65.0;
-        vec4 grainyGlow = texture2D(u_blurred, v_uv + gOff) * 0.9;
-        // Subtle blur on the letters only (grain/glow paths are unaffected)
-        vec2 b = u_px * 2.5;
-        vec4 original = texture2D(u_text, v_uv) * 0.4
-                      + (texture2D(u_text, v_uv + vec2(b.x, 0.)) + texture2D(u_text, v_uv - vec2(b.x, 0.))) * 0.15
-                      + (texture2D(u_text, v_uv + vec2(0., b.y)) + texture2D(u_text, v_uv - vec2(0., b.y))) * 0.15;
-        // Composite original text ON TOP of glow — glow only shows through where text is transparent
-        gl_FragColor = clamp(grainyGlow * (1.0 - original.a) + original, 0., 1.);
-      }`;
-
-    // ── Compile ───────────────────────────────────────────────────────────
-    function mkShader(type, src) {
-      const s = gl.createShader(type);
-      gl.shaderSource(s, src); gl.compileShader(s); return s;
-    }
-    function mkProg(fsSrc) {
-      const p = gl.createProgram();
-      gl.attachShader(p, mkShader(gl.VERTEX_SHADER, VS));
-      gl.attachShader(p, mkShader(gl.FRAGMENT_SHADER, fsSrc));
-      gl.bindAttribLocation(p, 0, 'a_pos');
-      gl.linkProgram(p);
-      return p;
-    }
-    const progBlur = mkProg(FS_BLUR);
-    const progComp = mkProg(FS_COMP);
-
-    // Fullscreen quad
-    const buf = gl.createBuffer();
-    gl.bindBuffer(gl.ARRAY_BUFFER, buf);
-    gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1,-1, 1,-1, -1,1, 1,1]), gl.STATIC_DRAW);
-    gl.enableVertexAttribArray(0);
-    gl.vertexAttribPointer(0, 2, gl.FLOAT, false, 0, 0);
-
-    // ── Textures: 0=text, 1=grain, 2=FBO/blurred ─────────────────────────
-    function mkTex(unit, wrap, filter) {
-      gl.activeTexture(gl.TEXTURE0 + unit);
-      const t = gl.createTexture();
-      gl.bindTexture(gl.TEXTURE_2D, t);
-      const f = filter || gl.LINEAR;
-      gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, wrap || gl.CLAMP_TO_EDGE);
-      gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, wrap || gl.CLAMP_TO_EDGE);
-      gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, f);
-      gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, f);
-      return t;
-    }
-    mkTex(0);
-    mkTex(1, gl.REPEAT);
-    const fboTex = mkTex(2);
-
-    gl.useProgram(progBlur);
-    gl.uniform1i(gl.getUniformLocation(progBlur, 'u_text'), 0);
-    const uPxBlur = gl.getUniformLocation(progBlur, 'u_px');
-
-    gl.useProgram(progComp);
-    gl.uniform1i(gl.getUniformLocation(progComp, 'u_blurred'), 2);
-    gl.uniform1i(gl.getUniformLocation(progComp, 'u_text'),    0);
-    gl.uniform1i(gl.getUniformLocation(progComp, 'u_grain'),   1);
-    const uPxComp   = gl.getUniformLocation(progComp, 'u_px');
-    const uTileComp = gl.getUniformLocation(progComp, 'u_tile');
-
-    // ── Framebuffer ───────────────────────────────────────────────────────
-    const fbo = gl.createFramebuffer();
-
-    function resizeFBO(w, h) {
-      gl.activeTexture(gl.TEXTURE2);
-      gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, w, h, 0, gl.RGBA, gl.UNSIGNED_BYTE, null);
-      gl.bindFramebuffer(gl.FRAMEBUFFER, fbo);
-      gl.framebufferTexture2D(gl.FRAMEBUFFER, gl.COLOR_ATTACHMENT0, gl.TEXTURE_2D, fboTex, 0);
-      gl.bindFramebuffer(gl.FRAMEBUFFER, null);
-    }
-
-    // ── Grain noise (~15 fps refresh) ─────────────────────────────────────
-    const GN   = 256;
-    const gBuf = new Uint8Array(GN * GN * 4);
-    function refreshGrain() {
-      for (let i = 0; i < gBuf.length; i++) gBuf[i] = Math.random() * 256 | 0;
-      gl.activeTexture(gl.TEXTURE1);
-      gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, GN, GN, 0, gl.RGBA, gl.UNSIGNED_BYTE, gBuf);
-    }
-
-    // ── Layout ────────────────────────────────────────────────────────────
-    let fontSize = 0, tileW = 0, speed = 0, scrollOffset = 0;
-
-    function resize() {
-      fontSize = Math.min(440, Math.max(180, window.innerWidth * 0.28));
-      _blur.setAttribute('stdDeviation', (fontSize * 0.007).toFixed(1));
-      const canH = Math.ceil(fontSize + 240);
-      // Measure tile width with current font before canvas resize clears context state
-      tctx.font = `400 ${fontSize}px Anton, sans-serif`;
-      if ('letterSpacing' in tctx) tctx.letterSpacing = `${-0.02 * fontSize}px`;
-      tileW = tctx.measureText(TEXT).width;
-      speed = tileW / DURATION;
-      const w = Math.ceil(window.innerWidth);
-      tc.width = canvas.width  = w;
-      tc.height = canvas.height = canH;
-      gl.viewport(0, 0, w, canH);
-      gl.useProgram(progBlur); gl.uniform2f(uPxBlur, 1/w, 1/canH);
-      gl.useProgram(progComp); gl.uniform2f(uPxComp, 1/w, 1/canH);
-      // Scale grain with font size so it looks proportionally identical at every screen size
-      const tileX = w / (fontSize * 1.02);
-      gl.uniform2f(uTileComp, tileX, tileX * (2.5 / 3.5));
-      resizeFBO(w, canH);
-    }
-
-    // ── Text drawing ──────────────────────────────────────────────────────
-    function drawText() {
-      tctx.clearRect(0, 0, tc.width, tc.height);
-      tctx.fillStyle = '#222222';
-      tctx.font = `400 ${fontSize}px Anton, sans-serif`;
-      if ('letterSpacing' in tctx) tctx.letterSpacing = `${-0.02 * fontSize}px`;
-      const baseline = tc.height * 0.5 + fontSize * 0.35;
-      let x = -(scrollOffset % tileW);
-      if (x > 0) x -= tileW;
-      tctx.filter = 'url(#hero-round)';
-      while (x < tc.width) { tctx.fillText(TEXT, x, baseline); x += tileW; }
-      tctx.filter = 'none';
-    }
-
-    // ── Render loop ───────────────────────────────────────────────────────
-    let lastTs = 0;
-
-    function render(ts) {
-      // Schedule next frame first — loop survives even if an error occurs below
-      requestAnimationFrame(render);
-      try {
-        const dt = lastTs ? Math.min((ts - lastTs) * 0.001, 0.05) : 0;
-        lastTs = ts;
-        scrollOffset = (scrollOffset + speed * dt) % tileW;
-
-        // Upload scrolled text to texture unit 0
-        drawText();
-        gl.activeTexture(gl.TEXTURE0);
-        gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL, true);
-        gl.pixelStorei(gl.UNPACK_PREMULTIPLY_ALPHA_WEBGL, true);
-        gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, tc);
-
-        // Pass 1: blur text → FBO
-        gl.bindFramebuffer(gl.FRAMEBUFFER, fbo);
-        gl.clearColor(0, 0, 0, 0); gl.clear(gl.COLOR_BUFFER_BIT);
-        gl.useProgram(progBlur);
-        gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
-        gl.bindFramebuffer(gl.FRAMEBUFFER, null);
-
-        // Pass 2: grain-displace blur + composite original → screen
-        gl.clearColor(0, 0, 0, 0); gl.clear(gl.COLOR_BUFFER_BIT);
-        gl.useProgram(progComp);
-        gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
-      } catch (e) { /* keep looping */ }
-    }
-
-    // ── Init ──────────────────────────────────────────────────────────────
-    document.fonts.ready.then(() => {
-      resize();
-      refreshGrain();
-      requestAnimationFrame(render);
-    });
-
-    // Animate grain (same cadence as the overlay grain canvas)
-    setInterval(refreshGrain, 80);
-
-    // Reset lastTs when tab regains focus to avoid a huge dt spike
-    document.addEventListener('visibilitychange', () => {
-      if (!document.hidden) lastTs = 0;
-    });
-
-    window.addEventListener('resize', () => { resize(); refreshGrain(); });
-
-    // Recover from WebGL context loss (common on mobile when switching tabs)
-    canvas.addEventListener('webglcontextlost', e => e.preventDefault());
-    canvas.addEventListener('webglcontextrestored', () => { resize(); refreshGrain(); requestAnimationFrame(render); });
-    // Fallback: re-trigger if fonts were slow and nothing rendered in 2 s
-    setTimeout(() => { if (!lastTs) { resize(); refreshGrain(); requestAnimationFrame(render); } }, 2000);
-  }());
-
+    })();
   </script>
-
-  <script>
-    // Carousel clone setup — clones needed so scroll-driven position works across wrap
-    (function () {
-      const grid = document.getElementById('work-grid');
-      const orig = Array.from(grid.querySelectorAll('.work-card'));
-      function makeClones() {
-        return orig.map(el => {
-          const c = el.cloneNode(true);
-          c.setAttribute('aria-hidden', 'true');
-          c.setAttribute('tabindex', '-1');
-          return c;
-        });
-      }
-      // Clones removed — padding on the grid creates empty margin space instead
-    }());
-  </script>
-
-
-  <script>
-    (function () {
-      const allLinks  = document.querySelectorAll('.nav-links a, .mobile-nav-links a');
-      const stage     = document.getElementById('work');
-      const aboutEl   = document.getElementById('about');
-      const contactEl = document.getElementById('contact');
-      const HEADER_H  = parseInt(
-        getComputedStyle(document.documentElement).getPropertyValue('--header-height')
-      ) || 88;
-
-      let lastActive = null;
-
-      function update() {
-        const scrollY = window.scrollY;
-        const windowH = window.innerHeight;
-        let active    = null;
-
-        // Portfolio: any meaningful scroll into the parallax work stage
-        if (stage) {
-          const rawUnclamped = (scrollY - stage.offsetTop) / (stage.scrollHeight - windowH);
-          if (rawUnclamped > 0.05 && rawUnclamped <= 1.0) active = 'work';
-        }
-
-        // About / Contact: check viewport midpoint against section bounds
-        const mid = scrollY + HEADER_H + windowH * 0.35;
-        if (aboutEl && mid >= aboutEl.offsetTop && mid < aboutEl.offsetTop + aboutEl.offsetHeight) {
-          active = 'about';
-        }
-        if (contactEl && mid >= contactEl.offsetTop && mid < contactEl.offsetTop + contactEl.offsetHeight) {
-          active = 'contact';
-        }
-
-        if (active === lastActive) return;
-        lastActive = active;
-        allLinks.forEach(a => a.classList.toggle('active', a.getAttribute('href') === '#' + active));
-      }
-
-      window.addEventListener('scroll', update, { passive: true });
-      update();
-    }());
-  </script>
-
-  <script>
-    // Scroll "about" links so the ABOUT label sits just below the nav bar
-    (function () {
-      document.querySelectorAll('a[href="#about"]').forEach(function (link) {
-        link.addEventListener('click', function (e) {
-          e.preventDefault();
-          var section  = document.getElementById('about');
-          var navH     = parseInt(getComputedStyle(document.documentElement).getPropertyValue('--nav-height')) || 88;
-          // section-inner has 60px padding-top; land 16px below the nav bar
-          var target = section.offsetTop + 60 - navH - 16;
-          window.scrollTo({ top: target, behavior: 'smooth' });
-        });
-      });
-    }());
-  </script>
-
-  <script>
-    // Scroll "portfolio" links to the fully-open carousel position
-    (function () {
-      function scrollToWork(smooth) {
-        var stage = document.getElementById('work');
-        if (window.innerWidth < 768) {
-          window.scrollTo({ top: stage.offsetTop, behavior: smooth ? 'smooth' : 'instant' });
-          return;
-        }
-        var target = stage.offsetTop + 0.42 * (stage.scrollHeight - window.innerHeight);
-        window.scrollTo({ top: target, behavior: smooth ? 'smooth' : 'instant' });
-      }
-
-      document.querySelectorAll('a[href="#work"]').forEach(function (link) {
-        link.addEventListener('click', function (e) {
-          e.preventDefault();
-          scrollToWork(true);
-        });
-      });
-
-      if (window.location.hash === '#work') {
-        window.addEventListener('load', function () { scrollToWork(false); });
-      }
-    }());
-  </script>
-
-  <script>
-    // Nav shadow on scroll
-    (function () {
-      var navEl = document.querySelector('nav');
-      function updateNav() {
-        navEl.classList.toggle('scrolled', window.scrollY > 10);
-      }
-      window.addEventListener('scroll', updateNav, { passive: true });
-      updateNav();
-    }());
-  </script>
-
-  <script>
-    (function () {
-      var els      = document.querySelectorAll('.scroll-indicator');
-      var subtitle = document.querySelector('.hero-subtitle');
-      var workEl   = document.getElementById('work');
-
-      // Sync bounce animations to the same phase
-      var dur = 1800;
-      var delay = -(Date.now() % dur) / 1000 + 's';
-      for (var i = 0; i < els.length; i++) {
-        els[i].style.animationDelay = delay;
-      }
-      if (subtitle) subtitle.style.animationDelay = delay;
-
-      function update() {
-        // Fade arrows + pause subtitle bounce
-        var opacity = Math.max(0, 1 - window.scrollY / 220);
-        for (var j = 0; j < els.length; j++) {
-          els[j].style.setProperty('opacity', opacity, 'important');
-          els[j].style.pointerEvents = opacity < 0.05 ? 'none' : '';
-        }
-        if (subtitle) {
-          subtitle.style.animationPlayState = opacity < 0.05 ? 'paused' : 'running';
-        }
-
-        // Orange background on "PORTFOLIO" when work section is in view
-        if (subtitle && workEl) {
-          var workTop = workEl.getBoundingClientRect().top;
-          subtitle.classList.toggle('work-active', workTop <= window.innerHeight * 0.8);
-        }
-      }
-
-      window.addEventListener('scroll', update, { passive: true });
-      update();
-    }());
-  </script>
-
-  <script>
-  // ── Parallax carousel reveal ──────────────────────────────────────────────
-  (function () {
-    const stage      = document.getElementById('work');
-    const frame      = document.getElementById('reveal-frame');
-    const heroCanvas = document.getElementById('hero-canvas');
-    const grid       = document.getElementById('work-grid');
-    const isMobile = window.innerWidth < 768;
-    const allCards = Array.from(grid.querySelectorAll('.work-card'));
-
-    if (isMobile) {
-      allCards.forEach(function(card) { card.style.opacity = '1'; });
-      return;
-    }
-
-    const MIN_W = 25, MAX_W = 100;
-    const MIN_SLIVER_VH = 5;
-    const GROW_END  = 0.38;
-    const DWELL_END = 1.0;
-    // Measured fresh each frame — cards may have zero height at script-run time on mobile
-    // (images not yet loaded / layout not yet committed), so we can't cache this as a const.
-    function cardHVH() {
-      const h = allCards[0].offsetHeight;
-      return h ? (h / window.innerHeight * 100) : (isMobile ? 50 : 15);
-    }
-
-    function ease(t) { return -(Math.cos(Math.PI * t) - 1) / 2; }
-
-    // Grid always locked — scroll position set programmatically, no snap needed
-    grid.style.overflowX      = 'hidden';
-    grid.style.scrollSnapType = 'none';
-    grid.dataset.parallaxLocked = '1';
-
-    const anchorCard = allCards[0];                    // first card (card1, after padding)
-    const lastCard   = allCards[allCards.length - 1]; // last card (card4, before padding)
-
-    let ticking = false;
-
-    function update() {
-      const scrollY  = window.scrollY;
-      const stageH   = stage.scrollHeight;
-      const stageTop = stage.offsetTop;
-      const raw = Math.max(0, Math.min(1, (scrollY - stageTop) / (stageH - window.innerHeight)));
-
-      // Phase 1: grow from bottom (raw 0 → GROW_END)
-      const growRaw = Math.min(1, raw / GROW_END);
-      const growP   = ease(growRaw);
-      const chv = cardHVH();
-      const minB = -(chv - MIN_SLIVER_VH);
-      const maxB = (100 - chv) / 2;
-      frame.style.width  = (MIN_W + (MAX_W - MIN_W) * growP) + 'vw';
-      // No height clipping — frame is always full card height, starts below viewport
-      frame.style.bottom = (minB + (maxB - minB) * growP) + 'vh';
-
-      if (heroCanvas) {
-        heroCanvas.style.opacity = Math.max(0, 1 - growRaw * 1.6).toString();
-      }
-
-      const fullyOpen = raw >= GROW_END;
-
-      // Margin: 10% of viewport inset on the entering side, exiting on the other
-      const marginPx = 0.10 * window.innerWidth;
-
-      // Phase 3: horizontal carousel pan (raw GROW_END → DWELL_END)
-      // scrollLeft starts with first card 10% inset from left, ends with last card 10% inset from right
-      // Grid scroll:
-      // Grow: scrollLeft = anchorCard.offsetLeft × (1−growP) keeps card 0 fixed at
-      // 50vw center throughout grow (paddingLeft=37.5vw cancels the frame expansion).
-      // Dwell: pan from scrollLeft=0 (end of grow) to scrollEnd to reveal cards 2 & 3.
-      const isRevealed = raw >= GROW_END && raw <= DWELL_END + 0.05;
-      if (raw < GROW_END) {
-        grid.scrollLeft = anchorCard.offsetLeft * (1 - growP);
-      } else if (isRevealed) {
-        const dwellP    = Math.max(0, Math.min(1, (raw - GROW_END) / (DWELL_END - GROW_END)));
-        const scrollEnd = lastCard.offsetLeft + lastCard.offsetWidth - (window.innerWidth - marginPx);
-        grid.scrollLeft = ease(dwellP) * scrollEnd;
-      }
-      // Past DWELL_END: leave scrollLeft where the pan stopped (no snap-back)
-
-      // One-by-one reveal — no sliding:
-      // paddingLeft=37.5vw + scrollLeft=37.5×(1−growP) keeps card 0 centered as frame grows.
-      // Card 0: always fully in frame → growRaw ≥ 0.
-      // Card 1: fits when growP ≥ 2/3 → growRaw ≥ 0.59.
-      // Cards 2 & 3: can't fit during grow; appear geometrically as dwell pan brings them in.
-      allCards.forEach(function(card, i) {
-        var visible;
-        if (i === 0) {
-          visible = growRaw >= 0;
-        } else if (i === 1) {
-          visible = growRaw >= 0.59;
-        } else {
-          // Ready at dwell start — already opacity:1 before the pan begins,
-          // so horizontal scrolling uncovers them rather than triggering a late appearance
-          visible = raw >= GROW_END;
-        }
-        card.style.opacity = visible ? '1' : '0';
-      });
-
-      ticking = false;
-    }
-
-    window.addEventListener('scroll', () => {
-      if (!ticking) { requestAnimationFrame(update); ticking = true; }
-    }, { passive: true });
-
-    // Convert horizontal trackpad swipes into vertical scroll to drive the parallax
-    stage.addEventListener('wheel', function(e) {
-      if (Math.abs(e.deltaX) > Math.abs(e.deltaY)) {
-        e.preventDefault();
-        window.scrollBy(0, e.deltaX * 6);
-      }
-    }, { passive: false });
-
-    window.addEventListener('load', update);
-    update();
-  }());
-  </script>
-
 </body>
 </html>
