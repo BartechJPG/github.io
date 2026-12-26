@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>About me — Bartłomiej Rybak</title>
+  <link rel="stylesheet" href="css/style.css">
+  <script src="js/main.js" defer></script>
+</head>
+<body>
+  <header>
+    <h1>
+      <a class="brand" href="index.html" aria-label="Bartłomiej Rybak — Home">
+        <img src="images/bjpglogo.svg" width="208" height="208" alt="">
+        <span class="names">
+          <span>Bartłomiej Rybak</span>
+        </span>
+      </a>
+    </h1>
+    <button class="menu-toggle" type="button" aria-label="Menu" aria-expanded="false" aria-controls="site-nav">
+      <svg width="28" height="24" viewBox="0 0 28 24" stroke="currentColor" stroke-width="2" aria-hidden="true">
+        <path d="M0 4H28 M0 12H28 M0 20H28"/>
+        <path d="M4 2L24 22 M4 22L24 2"/>
+      </svg>
+    </button>
+    <nav id="site-nav" aria-label="Main">
+      <div class="project-menu">
+        <button type="button" aria-expanded="false" aria-controls="photo-links">Photos</button>
+        <ul class="project-links" id="photo-links">
+          <li><a href="clay-factory.html">Clay Factory</a></li>
+          <li><a href="ship-graveyard.html">Ship Graveyard</a></li>
+          <li><span>Work in Progress</span></li>
+          <li><span>Work in Progress</span></li>
+          <li><span>Work in Progress</span></li>
+        </ul>
+      </div>
+      <div class="project-menu">
+        <button type="button" aria-expanded="false" aria-controls="video-links">Videos</button>
+        <ul class="project-links" id="video-links">
+          <li><span>Work in Progress</span></li>
+          <li><span>Work in Progress</span></li>
+          <li><span>Work in Progress</span></li>
+          <li><span>Work in Progress</span></li>
+          <li><span>Work in Progress</span></li>
+        </ul>
+      </div>
+      <a href="about-me.html" aria-current="page">About me<span aria-hidden="true">About me</span></a>
+      <a class="contact-link" href="contact.html">Contact</a>
+    </nav>
+  </header>
+  <footer class="site-footer">
+    <h2>Contact with me.</h2>
+    <address class="footer-contact">
+      <div>email: <a href="mailto:bartech.jpg@gmail.com">bartech.jpg@gmail.com</a></div>
+      <div>phone: <a href="tel:+48530741809">(+48)530741809</a></div>
+      <div>instagram: <a href="https://www.instagram.com/bartech.jpg/">@bartech.jpg</a></div>
+    </address>
+    <div class="footer-bottom">
+      <img src="images/bjpglogo-dark.svg" width="32" height="32" alt="Bartłomiej Rybak">
+      <div class="language-switch" role="group" aria-label="Language">
+        <span lang="en" aria-label="English" aria-current="true">EN</span>
+        <a lang="pl" aria-label="Polski" hreflang="pl" href="pl/about-me.html">PL</a>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>
