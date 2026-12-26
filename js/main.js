@@ -101,7 +101,7 @@ function restartCarousel() {
   }
 }
 
-async function changeProject(backward) {
+async function changeProject(backward, drag = null) {
   if (switching) return;
   switching = true;
   projects.dispatchEvent(new Event('slidechange'));
@@ -121,9 +121,10 @@ async function changeProject(backward) {
     if (!reducedMotion.matches && photos.animate) {
       for (const track of tracks) {
         animations.push(track.animate(
-          [{ transform: 'translateX(0)' }, { transform: 'translateX(-100%)' }],
-          { duration: 900, easing: 'cubic-bezier(.65, 0, .35, 1)',
-            direction: backward ? 'reverse' : 'normal', fill: 'both' }
+          [{ transform: `translateX(${(backward ? -100 : 0) + (drag ?? 0)}%)` },
+           { transform: backward ? 'translateX(0)' : 'translateX(-100%)' }],
+          { duration: drag !== null ? 280 : 900, easing: drag !== null ? 'ease-out' : 'cubic-bezier(.65, 0, .35, 1)',
+            fill: 'both' }
         ));
       }
       await Promise.all(animations.map(animation => animation.finished));
@@ -187,23 +188,51 @@ if (photos && projects) {
     });
   });
   const carousel = projects.closest('.landing-carousel');
-  let swipeStart;
-  carousel.addEventListener('pointerdown', event => {
-    swipeStart = null;
-    if (!narrowScreen.matches || event.pointerType !== 'touch' || !event.isPrimary ||
-        switching || event.target.closest('header') || menuToggle?.getAttribute('aria-expanded') === 'true') return;
-    swipeStart = event;
-  });
-  carousel.addEventListener('pointercancel', () => { swipeStart = null; });
-  carousel.addEventListener('pointerup', event => {
-    const start = swipeStart;
-    swipeStart = null;
-    if (!start || start.pointerId !== event.pointerId || switching) return;
-    const dx = event.clientX - start.clientX;
-    const dy = event.clientY - start.clientY;
-    if (Math.abs(dx) < Math.max(45, Math.abs(dy) * 1.5)) return;
+  const tracks = [photos, projects];
+  let swipe;
+
+  function previewDrag(percent) {
+    for (const track of tracks) {
+      // Reveal the previous slide to the left without moving focus or changing order.
+      track.lastElementChild.style.translate = percent > 0 ? `-${track.children.length * 100}% 0` : '';
+      track.style.transform = percent ? `translateX(${percent}%)` : '';
+    }
+  }
+
+  function finishSwipe(event, cancelled = false) {
+    if (!swipe || event.pointerId !== swipe.id) return;
+    const { x, y, drag } = swipe;
+    swipe = null;
+    previewDrag(0);
     restartCarousel();
-    changeProject(dx > 0);
+    const dx = event.clientX - x;
+    const dy = event.clientY - y;
+    if (cancelled || Math.abs(dx) < Math.max(26, Math.abs(dy) * 1.15)) return;
+    changeProject(dx > 0, drag);
+  }
+
+  carousel.addEventListener('pointerdown', event => {
+    if (swipe) {
+      finishSwipe({ pointerId: swipe.id }, true);
+      return;
+    }
+    if (!narrowScreen.matches || !event.isPrimary || event.button !== 0 ||
+        switching || event.target.closest('header') || menuToggle?.getAttribute('aria-expanded') === 'true') return;
+    clearInterval(carouselTimer);
+    swipe = { id: event.pointerId, x: event.clientX, y: event.clientY, drag: 0 };
+  });
+  carousel.addEventListener('pointermove', event => {
+    if (!swipe || event.pointerId !== swipe.id) return;
+    const dx = event.clientX - swipe.x;
+    if (!swipe.drag && (Math.abs(dx) < 6 || Math.abs(dx) <= Math.abs(event.clientY - swipe.y))) return;
+    carousel.setPointerCapture(event.pointerId);
+    swipe.drag = Math.max(-100, Math.min(100, dx * 100 / carousel.clientWidth));
+    if (!reducedMotion.matches) previewDrag(swipe.drag);
+  });
+  carousel.addEventListener('pointerup', event => finishSwipe(event));
+  carousel.addEventListener('pointercancel', event => finishSwipe(event, true));
+  carousel.addEventListener('lostpointercapture', event => {
+    if (event.target === carousel) finishSwipe(event, true);
   });
 
   document.addEventListener('visibilitychange', restartCarousel);

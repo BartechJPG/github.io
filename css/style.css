@@ -213,18 +213,18 @@ nav > a:is(:focus-visible, [aria-current="page"]) > span[aria-hidden] {
   }
 
   html {
-    -webkit-text-size-adjust: 100%;
-    text-size-adjust: 100%;
+    -webkit-text-size-adjust: none;
+    text-size-adjust: none;
   }
 
   body {
     --unit: min(1vw, 4.5px);
     --brand-height: calc(7.4 * var(--unit));
-    --mobile-copy: max(.75rem, calc(3.25 * var(--unit)));
+    --mobile-copy: calc(3.25 * var(--unit));
     --mobile-heading: calc(5.5 * var(--unit));
   }
   .brand { --base-size: calc(7.15 * var(--unit)); }
-  .projects .project h2, body .site-footer h2 { font-size: var(--mobile-heading); }
+  .projects .project h2 { font-size: var(--mobile-heading); }
   .landing-carousel .project {
     padding-block: calc(3.65 * var(--unit));
   }
@@ -257,8 +257,9 @@ nav > a:is(:focus-visible, [aria-current="page"]) > span[aria-hidden] {
     width: calc(2.2 * var(--unit));
     height: calc(2.2 * var(--unit));
   }
-  .project-heading .breadcrumbs, .site-footer .language-switch { font-size: .8125rem; }
-  .site-footer .footer-contact { font-size: .875rem; }
+  .project-heading .breadcrumbs, .site-footer .language-switch,
+  .site-footer .footer-contact { font-size: calc(3 * var(--unit)); }
+  body .site-footer h2 { font-size: calc(4.5 * var(--unit)); }
 
   nav > .contact-link {
     margin-block: -2px;
@@ -796,7 +797,7 @@ body.project-page {
 
 @media (max-width: 800px) {
   .project-intro {
-    font-size: var(--mobile-copy);
+    font-size: min(3vw, 13px);
     padding-inline: 3vw;
     grid-template-columns: 1fr minmax(0, min(64ch, 100%)) 1fr;
   }
