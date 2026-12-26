@@ -257,7 +257,7 @@ nav > a:is(:focus-visible, [aria-current="page"]) > span[aria-hidden] {
     width: calc(2.2 * var(--unit));
     height: calc(2.2 * var(--unit));
   }
-  .project-heading .breadcrumbs, .site-footer .language-switch,
+  .project-heading .breadcrumbs,
   .site-footer .footer-contact { font-size: calc(3 * var(--unit)); }
   body .site-footer h2 { font-size: calc(4.5 * var(--unit)); }
 
@@ -1066,8 +1066,18 @@ body.landing-page { display: block; }
     align-content: start;
     background: rgb(22 21 21 / 95%);
     color: #F3EBD6;
-    font-size: clamp(.8125rem, 3.6vw, .875rem);
+    font-size: .75rem;
     text-align: left;
+  }
+
+  .footer-bottom > img { width: 24px; height: 24px; }
+  .site-footer .language-switch { font-size: .6875rem; }
+  .language-switch [lang] { width: 32px; height: 24px; }
+  .language-switch a { position: relative; }
+  .language-switch a::after {
+    content: "";
+    position: absolute;
+    inset: -11px -1px;
   }
 
   #site-nav .project-menu { display: block; }
@@ -1106,7 +1116,7 @@ body.landing-page { display: block; }
     background: transparent;
     color: inherit;
     text-align: left;
-    font-size: .8125rem;
+    font-size: .6875rem;
     transition: none;
   }
   #site-nav li > span { color: inherit; opacity: .55; }
