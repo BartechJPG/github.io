@@ -219,11 +219,51 @@ nav > a:is(:focus-visible, [aria-current="page"]) > span[aria-hidden] {
 
   .brand { --base-size: clamp(23px, 6.1vw, 26px); }
   .projects .project h2, body .site-footer h2 { font-size: 1.25rem; }
-  .landing-carousel .project p { font-size: .8125rem; }
+  /* Keep the portrait composition proportional, capped at phone sizes. */
+  .landing-carousel {
+    --unit: min(1vw, 4.5px);
+    --brand-height: calc(7.4 * var(--unit));
+  }
+  .landing-carousel .brand { --base-size: calc(7.15 * var(--unit)); }
+  .landing-carousel .menu-toggle {
+    margin-block: calc((var(--brand-height) - 44px) / 2);
+  }
+  .landing-carousel .menu-toggle svg {
+    width: calc(6.25 * var(--unit));
+    height: auto;
+  }
+  .landing-carousel .project {
+    padding-block: calc(3.65 * var(--unit));
+  }
+  .landing-carousel .projects .project h2 {
+    font-size: calc(5.15 * var(--unit));
+    margin-bottom: .75em;
+  }
+  .landing-carousel .project p {
+    font-size: calc(2.96 * var(--unit));
+    line-height: 1.38;
+    max-width: 41em;
+  }
   .landing-carousel .project-link {
-    font-size: .8125rem;
-    gap: 16px;
-    padding: 14px 18px;
+    font-size: calc(3.6 * var(--unit));
+    gap: 1.5em;
+    margin-top: 1.5em;
+    padding: .75em 1.25em;
+    position: relative;
+  }
+  .landing-carousel .project-link::after {
+    content: "";
+    position: absolute;
+    inset: 50% 0 auto;
+    transform: translateY(-50%);
+    min-height: 44px;
+    height: 100%;
+  }
+  .landing-carousel .slide-dots { gap: calc(1.35 * var(--unit)); }
+  .landing-carousel .slide-dots span {
+    box-sizing: border-box;
+    width: calc(2.2 * var(--unit));
+    height: calc(2.2 * var(--unit));
   }
   .project-heading .breadcrumbs, .site-footer .language-switch { font-size: .8125rem; }
   .site-footer .footer-contact { font-size: .875rem; }
@@ -1087,7 +1127,8 @@ body.landing-page { display: block; }
   .landing-carousel .slide-arrow { display: none; }
   .landing-carousel .slide-controls {
     justify-content: center;
-    min-height: var(--arrow-size);
+    min-height: calc(7.3 * var(--unit));
+    padding-bottom: max(calc(2 * var(--unit)), env(safe-area-inset-bottom));
   }
 
   .clay-photo img { object-position: 94% top; }
