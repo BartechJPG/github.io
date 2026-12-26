@@ -1070,14 +1070,14 @@ body.landing-page { display: block; }
     text-align: left;
   }
 
-  .footer-bottom > img { width: 24px; height: 24px; }
-  .site-footer .language-switch { font-size: .6875rem; }
-  .language-switch [lang] { width: 32px; height: 24px; }
+  .footer-bottom > img { width: 20px; height: 20px; }
+  .site-footer .language-switch { font-size: .625rem; }
+  .language-switch [lang] { width: 27px; height: 20px; }
   .language-switch a { position: relative; }
   .language-switch a::after {
     content: "";
     position: absolute;
-    inset: -11px -1px;
+    inset: -13px -1px;
   }
 
   #site-nav .project-menu { display: block; }
@@ -1087,7 +1087,7 @@ body.landing-page { display: block; }
     justify-content: space-between;
     box-sizing: border-box;
     margin: 0;
-    padding: 14px 3vw;
+    padding: 10px 3vw;
     color: inherit;
     box-shadow: none;
     -webkit-backdrop-filter: none;
@@ -1113,6 +1113,7 @@ body.landing-page { display: block; }
 
   #site-nav .project-links {
     position: static;
+    padding-block: 2px 4px;
     background: transparent;
     color: inherit;
     text-align: left;
@@ -1121,7 +1122,7 @@ body.landing-page { display: block; }
   }
   #site-nav li > span { color: inherit; opacity: .55; }
   #site-nav li > :is(a, span) {
-    padding: 14px 1vw 14px 6vw;
+    padding: 8px 1vw 8px 6vw;
     white-space: normal;
     overflow-wrap: anywhere;
   }
