@@ -220,7 +220,7 @@ nav > a:is(:focus-visible, [aria-current="page"]) > span[aria-hidden] {
   body {
     --unit: min(1vw, 4.5px);
     --brand-height: calc(7.4 * var(--unit));
-    --mobile-copy: calc(3.25 * var(--unit));
+    --mobile-copy: clamp(.8125rem, 3.55vw, .96875rem);
     --mobile-heading: calc(5.5 * var(--unit));
   }
   .brand { --base-size: calc(7.15 * var(--unit)); }
@@ -231,7 +231,7 @@ nav > a:is(:focus-visible, [aria-current="page"]) > span[aria-hidden] {
   .landing-carousel .projects .project h2 {
     margin-bottom: .75em;
   }
-  .landing-carousel .project p {
+  .landing-carousel .project p, .about-page .about-copy p {
     font-size: var(--mobile-copy);
     line-height: 1.38;
     max-width: 41em;
@@ -797,7 +797,7 @@ body.project-page {
 
 @media (max-width: 800px) {
   .project-intro {
-    font-size: min(3vw, 13px);
+    font-size: clamp(.8125rem, 3.45vw, .90625rem);
     padding-inline: 3vw;
     grid-template-columns: 1fr minmax(0, min(64ch, 100%)) 1fr;
   }
@@ -931,11 +931,22 @@ html:has(.viewer[open]) { overflow: hidden; }
 .viewer-prev { left: 2vw; }
 .viewer-next { right: 2vw; }
 
+.viewer > span { bottom: 3vh; left: 50%; translate: -50% 0; padding: 8px 14px; }
+
 @media (max-width: 800px), (hover: none) and (pointer: coarse) {
   .viewer-prev, .viewer-next { display: none; }
+  .viewer .viewer-close {
+    font-size: 24px;
+    /* Inset the visible background while retaining the 48px touch target. */
+    box-sizing: border-box;
+    border: 7px solid transparent;
+    background-clip: padding-box;
+  }
+  .viewer > span {
+    font-size: 12px;
+    padding: 5px 10px;
+  }
 }
-
-.viewer > span { bottom: 3vh; left: 50%; translate: -50% 0; padding: 8px 14px; }
 
 @media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
   .photo-trigger img, .project-page .photos > :first-child {
@@ -991,6 +1002,30 @@ body.landing-page { display: block; }
     height: 65svh;
   }
 }
+
+.about-page {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-rows: auto 1fr;
+  min-width: 0;
+}
+
+.about-copy {
+  width: min(70ch, 91%);
+  justify-self: center;
+  text-align: center;
+  padding-block: 0 clamp(24px, 4vw, 56px);
+}
+
+.about-copy h2 {
+  font-size: clamp(29px, 3.6vw, 54px);
+  margin: 0 0 .55em;
+}
+
+.about-copy p { max-width: none; }
+.about-copy p + p { margin-top: 24px; }
+.about-copy a { color: inherit; }
+.about-page .contact-portrait { min-height: min(65vw, 40vh); }
 
 .contact-portrait {
   position: relative;
