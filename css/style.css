@@ -726,6 +726,7 @@ header { z-index: 1; }
 
 /* The 6% upward shift plus 24% bottom crop leaves 70% visible. */
 body.project-page {
+  --story-gap: clamp(24px, 2.75vw, 48px);
   display: block;
   background: #000;
 }
@@ -780,9 +781,9 @@ body.project-page {
 
 .project-intro {
   display: grid;
-  grid-template-columns: 1fr minmax(0, min(70ch, 100%)) 1fr;
+  grid-template-columns: 1fr minmax(0, min(76ch, 100%)) 1fr;
   row-gap: 24px;
-  padding-block: clamp(32px, 4vw, 72px);
+  padding-block: var(--story-gap);
   font-family: "Source Serif 4", Georgia, serif;
   font-weight: 400;
   font-size: clamp(1rem, 0.8125rem + 0.25vw, 1.0625rem);
@@ -825,7 +826,7 @@ body.project-page {
   width: min(100%, 960px);
   height: auto;
   margin-inline: auto;
-  margin-bottom: clamp(32px, 4vw, 72px);
+  margin-bottom: var(--story-gap);
 }
 
 .project-page .project-intro p {
@@ -841,7 +842,7 @@ body.project-page {
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: clamp(8px, 1.5vw, 24px);
   width: min(100%, 960px);
-  margin: 0 auto clamp(32px, 4vw, 72px);
+  margin: 0 auto var(--story-gap);
 }
 
 .photo-pair img {
@@ -949,6 +950,16 @@ html:has(.viewer[open]) { overflow: hidden; }
 }
 
 @media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  /* Cover the 6px magnetic travel plus a 2px rounding allowance on each edge. */
+  .project-page .photos > :first-child {
+    position: absolute;
+    top: -8px;
+    left: -8px;
+    width: calc(100% + 16px);
+    height: calc(100% + 16px);
+    clip-path: none;
+  }
+
   .photo-trigger img, .project-page .photos > :first-child {
     pointer-events: none;
     translate: var(--magnetic-offset, 0px 0px);
